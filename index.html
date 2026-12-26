@@ -8,7 +8,7 @@
 <title>New Moon Social</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#dce2ee;--silver-dim:#b7c0d1}
 *{box-sizing:border-box}html{background:var(--night);scroll-behavior:smooth}
@@ -53,26 +53,43 @@ body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--silver);background:
 .skip:hover{border-color:var(--gold);color:var(--gold-hi)}
 main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(2.5rem,7vh,5rem) 22px 5rem}
 .poster{width:min(100%,1040px);margin:auto;text-align:center;padding:clamp(3rem,8vh,6rem) 0 2rem}
-.word{margin:0;color:var(--gold);font-family:Cinzel,Georgia,serif;font-weight:900;font-size:clamp(4.1rem,12.8vw,10.4rem);line-height:.88;letter-spacing:-.055em;opacity:0;transform:translateY(22px) scale(.985);text-shadow:0 1px 0 #fff0bf,0 2px 0 #c9a766,0 3px 0 #9b7843,0 4px 0 #70542f,0 8px 18px rgba(0,0,0,.8),0 0 28px rgba(229,191,116,.22);-webkit-text-stroke:.45px rgba(255,239,199,.52);animation:word-in 1.5s cubic-bezier(.2,.75,.25,1) forwards}
-.word:nth-of-type(1){animation-delay:10.4s}
-.word:nth-of-type(2){animation-delay:12.7s}
-.word:nth-of-type(3){animation-delay:15s}
+.word{margin:0;color:var(--gold);font-family:"Berkshire Swash",Georgia,serif;font-weight:400;font-size:clamp(4.1rem,12.8vw,10.4rem);line-height:.98;letter-spacing:-.025em;opacity:0;transform:translateY(22px) scale(.985);text-shadow:0 1px 0 #fff0bf,0 2px 0 #c9a766,0 3px 0 #9b7843,0 4px 0 #70542f,0 8px 18px rgba(0,0,0,.8),0 0 28px rgba(229,191,116,.22);-webkit-text-stroke:.45px rgba(255,239,199,.52);animation:word-in 1.5s cubic-bezier(.2,.75,.25,1) forwards}
+.word-new{animation-delay:10.4s}
+.word-moon{animation-delay:12.4s}
+.word-social{animation-delay:14.8s}
 @keyframes word-in{to{opacity:1;transform:translateY(0) scale(1)}}
-.copy{max-width:880px;margin:1.2rem auto 2.2rem;color:var(--silver);font-size:clamp(1.12rem,2vw,1.55rem);font-weight:300;line-height:1.55;text-shadow:0 0 18px rgba(201,218,248,.17);opacity:0;animation:copy-in 1.45s ease forwards}
+.copy{max-width:880px;margin:1.2rem auto 2.2rem;color:var(--silver);font-size:clamp(.78rem,1.3vw,.96rem);font-weight:400;line-height:1.8;letter-spacing:.035em;text-shadow:0 0 18px rgba(201,218,248,.17);opacity:0;animation:copy-in 1.45s ease forwards}
 .copy.one{animation-delay:11.5s}
-.copy.two{animation-delay:13.9s}
-.copy.three{animation-delay:16.2s}
+.copy.two{animation-delay:13.7s}
+.copy.three{animation-delay:16.1s}
 @keyframes copy-in{to{opacity:1}}
 .logistics{font-size:clamp(.78rem,1.3vw,.96rem);line-height:1.8;letter-spacing:.035em;font-weight:400}
 .logistics .dress{display:block;margin-top:.15rem}
 .continue{display:inline-block;margin-top:.55rem;padding-bottom:5px;border-bottom:1px solid rgba(220,226,238,.48);color:var(--silver);font-size:.85rem;font-weight:500;text-decoration:none;letter-spacing:.035em}
-.continue:hover{color:var(--gold-hi);border-color:var(--gold)}
+.continue{border-color:rgba(233,199,125,.75);border-radius:999px;padding:10px 22px;margin-top:1rem;background:radial-gradient(ellipse at center,rgba(233,199,125,.13),rgba(233,199,125,.025) 70%);box-shadow:0 0 10px rgba(233,199,125,.32),0 0 26px rgba(233,199,125,.2),inset 0 0 12px rgba(233,199,125,.08);text-shadow:0 0 12px rgba(255,225,157,.42);transition:all .35s ease}
+.continue:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 16px rgba(255,226,160,.65),0 0 42px rgba(233,199,125,.35)}
 .sentence{display:block}
 @media(max-width:600px){.moon{top:20%;width:112px}.poster{padding-top:4rem}.word{font-size:clamp(3.45rem,16vw,6rem)}.copy{margin:1rem auto 1.8rem}.skip{right:12px;top:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}.moon{display:none}.word,.copy{opacity:1;transform:none}}
-body.skip-animation .moon{display:none}
+body.skip-animation .moon,body.skip-animation .new-moon-arrival,body.skip-animation .new-moon-caption{display:none}
 body.skip-animation #starfield,body.skip-animation .constellation{opacity:1;animation:none}
+body.skip-animation .intro-vignette{opacity:1;animation:none}
 body.skip-animation .word,body.skip-animation .copy{opacity:1;transform:none;animation:none}
+
+/* Phrase-level celestial accents */
+.enchanted{display:inline-block;color:#fff0c2;text-shadow:0 0 7px rgba(255,226,163,.65),0 0 19px rgba(233,199,125,.36);animation:phrase-glow 3.8s ease-in-out infinite alternate}
+@keyframes phrase-glow{0%{filter:brightness(.94);text-shadow:0 0 5px rgba(255,226,163,.38),0 0 12px rgba(233,199,125,.2)}100%{filter:brightness(1.2);text-shadow:0 0 9px rgba(255,238,196,.9),0 0 25px rgba(233,199,125,.62)}}
+.stardust{display:inline-block;color:#fff0c2;background:linear-gradient(100deg,#fff 0%,#e9c77d 22%,#fff 42%,#dce2ee 58%,#e9c77d 80%,#fff 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:stardust-sweep 4s linear infinite;filter:drop-shadow(0 0 7px rgba(233,199,125,.5))}
+@keyframes stardust-sweep{to{background-position:220% center}}
+/* The New Moon arrives as a screen-filling eclipse */
+.new-moon-arrival{position:fixed;z-index:3;left:50%;top:50%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#01030a 0 70%,#050914 76%,#111b2b 81%,rgba(222,231,247,.28) 82%,rgba(233,199,125,.14) 83%,transparent 86%);box-shadow:0 0 70px 28px rgba(3,7,17,.95),0 0 110px 42px rgba(174,195,228,.1);animation:eclipse-arrival 3.2s cubic-bezier(.2,.7,.15,1) 7.9s forwards}
+@keyframes eclipse-arrival{0%{width:0;height:0;opacity:0}12%{opacity:1}72%{width:135vmax;height:135vmax;opacity:1}100%{width:135vmax;height:135vmax;opacity:0}}
+.new-moon-caption{position:fixed;z-index:4;left:50%;top:calc(50% + min(38vw,34vh));transform:translate(-50%,0);white-space:nowrap;color:rgba(235,239,248,.82);font:500 10px "DM Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;opacity:0;animation:caption-in .8s ease 8.4s forwards}
+@keyframes caption-in{to{opacity:1}}
+#starfield{opacity:0;animation:sky-in 2.8s ease 2.2s forwards}
+.constellation{opacity:0;animation:sky-in 2s ease 3s forwards}
+.intro-vignette{background:radial-gradient(ellipse at 50% 32%,transparent 12%,rgba(2,4,12,.04) 55%,rgba(2,4,12,.38) 100%);opacity:0;animation:sky-in 2s ease 3.2s forwards}
+
 </style>
 </head>
 <body>
@@ -87,6 +104,7 @@ body.skip-animation .word,body.skip-animation .copy{opacity:1;transform:none;ani
 <g><path d="M690 590 L755 570 L820 590 M755 570 L770 645 L800 670 L835 645 M770 645 L735 710 L715 770 M800 670 L845 725 L865 780"/><circle cx="690" cy="590" r="2.5"/><circle cx="755" cy="570" r="2.5"/><circle cx="820" cy="590" r="2.5"/><circle cx="770" cy="645" r="2"/><circle cx="800" cy="670" r="2"/><circle cx="835" cy="645" r="2"/><circle cx="735" cy="710" r="2.5"/><circle cx="715" cy="770" r="2.5"/><circle cx="845" cy="725" r="2.5"/><circle cx="865" cy="780" r="2.5"/><text x="745" y="535">ORION</text></g>
 </svg>
 <div class="intro-vignette"></div>
+<div class="new-moon-arrival" aria-hidden="true"></div><div class="new-moon-caption" aria-hidden="true">New Moon</div>
 <div class="moon-track"><div class="moon play" id="moon">
 <svg viewBox="0 0 200 200" role="presentation">
 <defs><radialGradient id="lunarSurface" cx="34%" cy="27%" r="78%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".48" stop-color="#e9e4d9"/><stop offset=".82" stop-color="#c9c5bc"/><stop offset="1" stop-color="#96938e"/></radialGradient><clipPath id="moonClip"><circle cx="100" cy="100" r="76"/></clipPath></defs>
@@ -100,12 +118,12 @@ body.skip-animation .word,body.skip-animation .copy{opacity:1;transform:none;ani
 <button class="skip" id="skip" type="button">Skip animation</button>
 <main>
 <article class="poster" aria-label="New Moon Social invitation">
-<h1 class="word">NEW</h1>
+<h1 class="word word-new">NEW</h1>
 <p class="copy logistics one">Friday, January 8, 2027 | please arrive around 7pm | 2–3 hours | light bites &amp; libations<span class="dress">dress: whimsical, witchy, wild (please wear socks tho ty) | RSVP by 1/2</span></p>
-<h2 class="word">MOON</h2>
-<p class="copy two"><span class="sentence">A plea for your presence on this inaugural New Moon Social night.</span><span class="sentence">You were specially selected for this soirée, so sincerely seeking your self, soul, and spirit.</span><span class="sentence">It will be a celestial circle of celebration, connection, community, creativity, and convergence.</span></p>
-<h2 class="word">SOCIAL</h2>
-<p class="copy three">If you're still interested and maybe a little intrigued...<br><a class="continue" href="norms.html">continue here →</a></p>
+<h2 class="word word-moon">MOON</h2>
+<p class="copy two"><span class="sentence"><span class="enchanted">A plea for your presence</span> on this <span class="enchanted">inaugural</span> New Moon Social night.</span><span class="sentence">You were <span class="enchanted">specially selected</span> for this soirée, so sincerely seeking <span class="enchanted">your self, soul, and spirit</span>.</span><span class="sentence">It will be a <span class="enchanted">cosmic circle</span> of celebration, connection, community, creativity, and convergence.</span></p>
+<h2 class="word word-social">SOCIAL</h2>
+<p class="copy three">If you're still <span class="stardust">interested</span> and maybe a little <span class="stardust">intrigued</span>...<br><a class="continue" href="norms.html">continue here →</a></p>
 </article>
 </main>
 <script>
