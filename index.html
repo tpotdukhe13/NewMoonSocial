@@ -1,260 +1,123 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050711">
-  <meta name="description" content="New Moon Social. A celestial circle of celebration, connection, community, creativity, and convergence.">
-  <title>New Moon Social</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --night: #050711;
-      --gold: #e9c77d;
-      --gold-light: #fff0bd;
-      --silver: #d7dce8;
-      --muted-silver: #aeb6c8;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--night); }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--silver);
-      background:
-        radial-gradient(ellipse at 50% 34%, rgba(33, 43, 76, .42), transparent 48%),
-        radial-gradient(ellipse at 50% 100%, rgba(19, 25, 48, .55), transparent 55%),
-        var(--night);
-      font-family: "Cormorant Garamond", Georgia, serif;
-    }
-    button { font: inherit; }
-    .sky, .stars, .constellations { position: fixed; inset: 0; pointer-events: none; }
-    .sky { z-index: 0; overflow: hidden; }
-    .stars {
-      opacity: 0;
-      background-image:
-        radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 18% 72%, #dce5ff 98%, transparent),
-        radial-gradient(1px 1px at 29% 34%, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 43% 12%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 56% 78%, #dce5ff 98%, transparent),
-        radial-gradient(1px 1px at 68% 24%, #fff 98%, transparent),
-        radial-gradient(1.5px 1.5px at 81% 58%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 92% 16%, #dce5ff 98%, transparent),
-        radial-gradient(1px 1px at 74% 88%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 12% 91%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 36% 58%, #dce5ff 98%, transparent),
-        radial-gradient(1px 1px at 88% 39%, #fff 98%, transparent);
-      background-size: 100% 100%;
-      animation: stars-arrive 2.5s ease 5.4s forwards, twinkle 5s ease-in-out 8s infinite alternate;
-    }
-    .constellations { opacity: 0; animation: constellations-arrive 3s ease 6.5s forwards; }
-    .constellations svg { width: 100%; height: 100%; }
-    .constellations path, .constellations circle {
-      fill: none; stroke: rgba(190, 204, 238, .22); stroke-width: 1;
-      vector-effect: non-scaling-stroke;
-    }
-    .constellations circle { fill: rgba(230, 236, 255, .65); stroke: none; }
-    .intro {
-      position: fixed; inset: 0; z-index: 2;
-      display: grid; place-items: center;
-      background: radial-gradient(ellipse at center, rgba(13, 18, 34, .15), rgba(5, 7, 17, .2) 60%, rgba(5, 7, 17, .9));
-      animation: intro-fade 1.5s ease 9.1s forwards;
-    }
-    .moon-stage { position: absolute; top: 50%; left: 50%; width: 190px; height: 190px; transform: translate(-50%, -50%); }
-    .moon-halo {
-      position: absolute; inset: -34px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(245, 224, 177, .18), rgba(196, 207, 237, .06) 42%, transparent 70%);
-      opacity: 0;
-      animation: halo-arrive 2.2s ease 7.4s forwards;
-    }
-    .moon-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 22px rgba(241, 224, 187, .18)); }
-    .moon-disc { fill: url(#moonSurface); }
-    .moon-shadow { fill: #080b17; }
-    .moon-grain { opacity: .16; mix-blend-mode: multiply; }
-    .moon-shadow { animation: waning 5.6s cubic-bezier(.5,0,.3,1) 0.35s forwards; }
-    .intro-title {
-      position: absolute; top: 50%; left: 50%; width: min(94vw, 1050px);
-      transform: translate(-50%, -50%);
-      text-align: center; opacity: 0;
-      animation: title-arrive 1.7s cubic-bezier(.16,.8,.25,1) 8.1s forwards;
-    }
-    .intro-title span {
-      display: block; color: var(--gold);
-      font-family: Montserrat, Arial, sans-serif;
-      font-weight: 900; line-height: .79; letter-spacing: -.075em;
-      font-size: clamp(4.4rem, 14vw, 11rem);
-      text-shadow:
-        1px 1px 0 #9d7940, 2px 2px 0 #8a6937, 3px 3px 0 #70552f,
-        4px 4px 0 #594326, 5px 5px 0 #392c1d,
-        0 0 14px rgba(240, 204, 130, .3), 0 0 38px rgba(228, 185, 104, .13);
-      -webkit-text-stroke: .5px rgba(255, 235, 185, .5);
-    }
-    .intro-title span:nth-child(2) { margin-top: .11em; }
-    .intro-title span:nth-child(3) { margin-top: .11em; }
-    .skip {
-      position: fixed; z-index: 5; right: 24px; top: 22px;
-      border: 1px solid rgba(215, 220, 232, .34); border-radius: 999px;
-      padding: 9px 15px; color: var(--silver); background: rgba(7, 10, 21, .48);
-      font: 500 10px Montserrat, sans-serif; letter-spacing: .16em; text-transform: uppercase;
-      cursor: pointer; transition: background .2s, border-color .2s;
-    }
-    .skip:hover { background: rgba(215, 220, 232, .12); border-color: rgba(215, 220, 232, .7); }
-    .invitation {
-      position: relative; z-index: 1; min-height: 100svh;
-      display: flex; flex-direction: column; align-items: center;
-      padding: clamp(5.5rem, 12vh, 8rem) 24px 8vh;
-      opacity: 0; transform: translateY(14px);
-      animation: invitation-arrive 1.5s ease 9.25s forwards;
-    }
-    .poster { width: min(100%, 1050px); margin: auto; text-align: center; }
-    .poster-title { margin: 0 0 clamp(2.8rem, 7vh, 5rem); }
-    .poster-title span {
-      display: block; color: var(--gold);
-      font: 900 clamp(3.7rem, 12.2vw, 9.6rem)/.79 Montserrat, Arial, sans-serif;
-      letter-spacing: -.075em;
-      text-shadow: 1px 1px 0 #a17b43, 2px 2px 0 #8c6b3c, 3px 3px 0 #6e532f,
-        4px 4px 0 #4a3923, 0 0 18px rgba(238, 203, 137, .22);
-      -webkit-text-stroke: .45px rgba(255, 238, 198, .5);
-    }
-    .poster-title span + span { margin-top: .13em; }
-    .copy-block { margin: 0 auto clamp(2.5rem, 6vh, 4rem); max-width: 880px; }
-    .copy-block h2 {
-      margin: 0 0 .8rem; color: var(--silver);
-      font: 500 clamp(1.05rem, 2.1vw, 1.45rem)/1.3 Montserrat, Arial, sans-serif;
-      letter-spacing: .28em; text-transform: uppercase;
-      text-shadow: 0 0 16px rgba(216, 225, 247, .3);
-    }
-    .copy-block p {
-      margin: 0 auto; max-width: 820px; color: var(--silver);
-      font-size: clamp(1.25rem, 2.25vw, 1.8rem); line-height: 1.42;
-      text-shadow: 0 0 16px rgba(209, 221, 247, .17);
-    }
-    .copy-block .logistics { font: 400 clamp(.78rem, 1.45vw, 1rem)/1.9 Montserrat, Arial, sans-serif; letter-spacing: .045em; }
-    .continue {
-      display: inline-block; margin-top: 1.15rem; color: var(--silver);
-      font: 500 .86rem Montserrat, Arial, sans-serif; letter-spacing: .045em;
-      text-decoration: none; border-bottom: 1px solid rgba(215, 220, 232, .45); padding-bottom: 5px;
-      transition: color .2s, border-color .2s, text-shadow .2s;
-    }
-    .continue:hover { color: white; border-color: var(--gold); text-shadow: 0 0 12px rgba(231, 202, 145, .5); }
-    .page-mark { margin-top: 2rem; color: rgba(174, 182, 200, .52); font: 9px Montserrat, sans-serif; letter-spacing: .32em; text-transform: uppercase; }
-    .skip-now .intro { display: none; }
-    .skip-now .invitation { animation: none; opacity: 1; transform: none; }
-    .skip-now .stars, .skip-now .constellations { opacity: 1; animation: none; }
-    @keyframes waning {
-      0% { transform: translateX(100px); }
-      13% { transform: translateX(73px); }
-      27% { transform: translateX(48px); }
-      42% { transform: translateX(25px); }
-      57% { transform: translateX(0); }
-      72% { transform: translateX(-24px); }
-      86% { transform: translateX(-48px); }
-      100% { transform: translateX(0); opacity: 0; }
-    }
-    @keyframes stars-arrive { to { opacity: .9; } }
-    @keyframes constellations-arrive { to { opacity: 1; } }
-    @keyframes halo-arrive { to { opacity: .85; } }
-    @keyframes title-arrive { to { opacity: 1; } }
-    @keyframes intro-fade { to { opacity: 0; visibility: hidden; } }
-    @keyframes invitation-arrive { to { opacity: 1; transform: translateY(0); } }
-    @keyframes twinkle { from { opacity: .65; } to { opacity: 1; } }
-    @media (max-width: 600px) {
-      .skip { top: 14px; right: 14px; }
-      .moon-stage { width: 145px; height: 145px; }
-      .invitation { padding-inline: 18px; }
-      .poster-title { margin-bottom: 3rem; }
-      .copy-block { margin-bottom: 2.6rem; }
-      .copy-block h2 { letter-spacing: .22em; }
-      .copy-block .logistics { line-height: 1.8; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
-      .intro { display: none; }
-      .invitation { opacity: 1; transform: none; }
-      .stars, .constellations { opacity: .85; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02040c">
+<meta name="description" content="New Moon Social. A celestial circle of celebration, connection, community, creativity, and convergence.">
+<title>New Moon Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#dce2ee;--silver-dim:#b7c0d1}
+*{box-sizing:border-box}html{background:var(--night);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--silver);background:radial-gradient(ellipse at 50% 25%,#101a32 0%,#070d1d 34%,#02040c 78%);font-family:"DM Sans",sans-serif}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#starfield{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:sky-in 2.5s ease 4.8s forwards}
+.constellation{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:sky-in 2s ease 5.5s forwards}
+.constellation path{fill:none;stroke:rgba(190,207,239,.3);stroke-width:1.15;vector-effect:non-scaling-stroke}
+.constellation circle{fill:#e5edff;filter:drop-shadow(0 0 4px #dce8ff)}
+.constellation text{fill:rgba(209,220,241,.5);font:10px "DM Sans",sans-serif;letter-spacing:2px}
+.moon-track{position:absolute;inset:0;z-index:2;pointer-events:none}
+.moon{position:absolute;left:0;top:23%;width:clamp(112px,16vw,194px);aspect-ratio:1;opacity:0;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px rgba(231,225,205,.2));will-change:left,top,opacity}
+.moon svg{width:100%;height:100%;overflow:visible}
+.moon .lit{fill:url(#lunarSurface)}
+.moon .shadow{fill:#030611}
+.moon .crater{fill:#8d887e;opacity:.22}
+.moon .crater-light{fill:#fff8e9;opacity:.23}
+.moon .phase-label{position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);white-space:nowrap;color:rgba(223,229,242,.66);font:500 9px "DM Sans",sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.moon.play{animation:moon-travel 10.8s cubic-bezier(.45,.02,.3,1) .5s forwards}
+@keyframes moon-travel{
+0%{left:8%;top:26%;opacity:0}
+5%{opacity:1}
+17%{left:25%;top:25%}
+34%{left:43%;top:27%}
+51%{left:60%;top:25%}
+68%{left:77%;top:27%}
+84%{left:89%;top:25%;opacity:1}
+96%{left:89%;top:25%;opacity:0}
+100%{left:89%;top:25%;opacity:0}
+}
+.moon .shadow{transform-origin:50% 50%;animation:phase-shift 10.8s steps(1,end) .5s forwards}
+@keyframes phase-shift{
+0%,16%{transform:translateX(-18px);opacity:.13}
+17%,33%{transform:translateX(-39px);opacity:.36}
+34%,50%{transform:translateX(-65px);opacity:.52}
+51%,67%{transform:translateX(-91px);opacity:.78}
+68%,83%{transform:translateX(-111px);opacity:.96}
+84%,100%{transform:translateX(0);opacity:1}
+}
+.intro-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 32%,transparent 5%,rgba(2,4,12,.15) 48%,rgba(2,4,12,.82) 100%);opacity:0;animation:sky-in 2s ease 4s forwards}
+.skip{position:fixed;z-index:10;right:22px;top:20px;border:1px solid rgba(220,226,238,.32);border-radius:999px;padding:10px 16px;color:var(--silver);background:rgba(4,8,19,.65);font:500 10px "DM Sans",sans-serif;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.skip:hover{border-color:var(--gold);color:var(--gold-hi)}
+main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(2.5rem,7vh,5rem) 22px 5rem}
+.poster{width:min(100%,1040px);margin:auto;text-align:center;padding:clamp(3rem,8vh,6rem) 0 2rem}
+.word{margin:0;color:var(--gold);font-family:Cinzel,Georgia,serif;font-weight:900;font-size:clamp(4.1rem,12.8vw,10.4rem);line-height:.88;letter-spacing:-.055em;opacity:0;transform:translateY(22px) scale(.985);text-shadow:0 1px 0 #fff0bf,0 2px 0 #c9a766,0 3px 0 #9b7843,0 4px 0 #70542f,0 8px 18px rgba(0,0,0,.8),0 0 28px rgba(229,191,116,.22);-webkit-text-stroke:.45px rgba(255,239,199,.52);animation:word-in 1.5s cubic-bezier(.2,.75,.25,1) forwards}
+.word:nth-of-type(1){animation-delay:10.4s}
+.word:nth-of-type(2){animation-delay:12.7s}
+.word:nth-of-type(3){animation-delay:15s}
+@keyframes word-in{to{opacity:1;transform:translateY(0) scale(1)}}
+.copy{max-width:880px;margin:1.2rem auto 2.2rem;color:var(--silver);font-size:clamp(1.12rem,2vw,1.55rem);font-weight:300;line-height:1.55;text-shadow:0 0 18px rgba(201,218,248,.17);opacity:0;animation:copy-in 1.45s ease forwards}
+.copy.one{animation-delay:11.5s}
+.copy.two{animation-delay:13.9s}
+.copy.three{animation-delay:16.2s}
+@keyframes copy-in{to{opacity:1}}
+.logistics{font-size:clamp(.78rem,1.3vw,.96rem);line-height:1.8;letter-spacing:.035em;font-weight:400}
+.logistics .dress{display:block;margin-top:.15rem}
+.continue{display:inline-block;margin-top:.55rem;padding-bottom:5px;border-bottom:1px solid rgba(220,226,238,.48);color:var(--silver);font-size:.85rem;font-weight:500;text-decoration:none;letter-spacing:.035em}
+.continue:hover{color:var(--gold-hi);border-color:var(--gold)}
+.sentence{display:block}
+@media(max-width:600px){.moon{top:20%;width:112px}.poster{padding-top:4rem}.word{font-size:clamp(3.45rem,16vw,6rem)}.copy{margin:1rem auto 1.8rem}.skip{right:12px;top:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}.moon{display:none}.word,.copy{opacity:1;transform:none}}
+body.skip-animation .moon{display:none}
+body.skip-animation #starfield,body.skip-animation .constellation{opacity:1;animation:none}
+body.skip-animation .word,body.skip-animation .copy{opacity:1;transform:none;animation:none}
+</style>
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="stars"></div>
-    <div class="constellations">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <path d="M120 180 L185 235 L248 198 L303 270 L365 246 M1080 135 L1140 190 L1210 162 L1285 232 L1350 205 M1010 620 L1085 575 L1155 628 L1230 590 L1300 650 M160 650 L225 590 L290 630 L350 560"/>
-        <circle cx="120" cy="180" r="2"/><circle cx="185" cy="235" r="2"/><circle cx="248" cy="198" r="2"/><circle cx="303" cy="270" r="2"/><circle cx="365" cy="246" r="2"/>
-        <circle cx="1080" cy="135" r="2"/><circle cx="1140" cy="190" r="2"/><circle cx="1210" cy="162" r="2"/><circle cx="1285" cy="232" r="2"/><circle cx="1350" cy="205" r="2"/>
-        <circle cx="1010" cy="620" r="2"/><circle cx="1085" cy="575" r="2"/><circle cx="1155" cy="628" r="2"/><circle cx="1230" cy="590" r="2"/><circle cx="1300" cy="650" r="2"/>
-        <circle cx="160" cy="650" r="2"/><circle cx="225" cy="590" r="2"/><circle cx="290" cy="630" r="2"/><circle cx="350" cy="560" r="2"/>
-      </svg>
-    </div>
-  </div>
-
-  <button class="skip" type="button" id="skip">Skip animation</button>
-
-  <section class="intro" aria-hidden="true">
-    <div class="moon-stage">
-      <div class="moon-halo"></div>
-      <svg class="moon-svg" viewBox="0 0 200 200" role="presentation">
-        <defs>
-          <radialGradient id="moonSurface" cx="35%" cy="30%" r="75%">
-            <stop offset="0" stop-color="#fff9e9"/>
-            <stop offset=".58" stop-color="#e9e1d1"/>
-            <stop offset="1" stop-color="#bdb8ad"/>
-          </radialGradient>
-          <filter id="softGlow"><feGaussianBlur stdDeviation="5"/></filter>
-          <clipPath id="moonClip"><circle cx="100" cy="100" r="48"/></clipPath>
-        </defs>
-        <circle cx="100" cy="100" r="52" fill="#e9dfc8" opacity=".12" filter="url(#softGlow)"/>
-        <circle class="moon-disc" cx="100" cy="100" r="48"/>
-        <g class="moon-grain" clip-path="url(#moonClip)" fill="#8e887d">
-          <circle cx="76" cy="73" r="5"/><circle cx="125" cy="83" r="8"/><circle cx="92" cy="119" r="7"/>
-          <circle cx="132" cy="127" r="4"/><circle cx="67" cy="112" r="3"/><circle cx="108" cy="60" r="3"/>
-        </g>
-        <circle class="moon-shadow" cx="100" cy="100" r="48"/>
-      </svg>
-    </div>
-    <div class="intro-title"><span>NEW</span><span>MOON</span><span>SOCIAL</span></div>
-  </section>
-
-  <main class="invitation" id="invitation">
-    <article class="poster">
-      <h1 class="poster-title"><span>NEW</span><span>MOON</span><span>SOCIAL</span></h1>
-
-      <section class="copy-block" aria-labelledby="new-heading">
-        <h2 id="new-heading">NEW</h2>
-        <p class="logistics">Friday, January 8, 2027 | please arrive around 7pm | 2–3 hours | light bites &amp; libations | dress: whimsical, witchy, wild (pls wear socks tho ty) | RSVP by 1/2</p>
-      </section>
-
-      <section class="copy-block" aria-labelledby="moon-heading">
-        <h2 id="moon-heading">MOON</h2>
-        <p>A plea for your presence on this inaugural New Moon Social night. You were specially selected for this soirée, so sincerely seeking your self, soul, and spirit. It will be a cosmic circle of celebration, connection, community, creativity, and convergence.</p>
-      </section>
-
-      <section class="copy-block" aria-labelledby="social-heading">
-        <h2 id="social-heading">SOCIAL</h2>
-        <p>If you're still interested and maybe a little intrigued...</p>
-        <a class="continue" href="norms.html">continue here →</a>
-      </section>
-      <div class="page-mark">A New Moon Gathering</div>
-    </article>
-  </main>
-
-  <script>
-    const skip = document.getElementById('skip');
-    const body = document.body;
-    const finishIntro = () => {
-      body.classList.add('skip-now');
-      skip.hidden = true;
-    };
-    skip.addEventListener('click', finishIntro);
-    window.addEventListener('load', () => {
-      window.setTimeout(() => { skip.hidden = true; }, 11000);
-    });
-  </script>
-</body>
-</html>
+<div class="sky" aria-hidden="true">
+<canvas id="starfield"></canvas>
+<svg class="constellation" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<!-- Ursa Major / Big Dipper -->
+<g><path d="M175 205 L225 178 L280 194 L315 242 L275 290 L218 276 L175 205 M315 242 L370 228 L420 255"/><circle cx="175" cy="205" r="2.2"/><circle cx="225" cy="178" r="2.2"/><circle cx="280" cy="194" r="2.2"/><circle cx="315" cy="242" r="2.2"/><circle cx="275" cy="290" r="2.2"/><circle cx="218" cy="276" r="2.2"/><circle cx="370" cy="228" r="2.2"/><circle cx="420" cy="255" r="2.2"/><text x="170" y="160">URSA MAJOR</text></g>
+<!-- Cassiopeia -->
+<g><path d="M1010 180 L1065 230 L1120 175 L1180 235 L1240 190"/><circle cx="1010" cy="180" r="2.2"/><circle cx="1065" cy="230" r="2.2"/><circle cx="1120" cy="175" r="2.2"/><circle cx="1180" cy="235" r="2.2"/><circle cx="1240" cy="190" r="2.2"/><text x="1080" y="145">CASSIOPEIA</text></g>
+<!-- Orion -->
+<g><path d="M690 590 L755 570 L820 590 M755 570 L770 645 L800 670 L835 645 M770 645 L735 710 L715 770 M800 670 L845 725 L865 780"/><circle cx="690" cy="590" r="2.5"/><circle cx="755" cy="570" r="2.5"/><circle cx="820" cy="590" r="2.5"/><circle cx="770" cy="645" r="2"/><circle cx="800" cy="670" r="2"/><circle cx="835" cy="645" r="2"/><circle cx="735" cy="710" r="2.5"/><circle cx="715" cy="770" r="2.5"/><circle cx="845" cy="725" r="2.5"/><circle cx="865" cy="780" r="2.5"/><text x="745" y="535">ORION</text></g>
+</svg>
+<div class="intro-vignette"></div>
+<div class="moon-track"><div class="moon" id="moon">
+<svg viewBox="0 0 200 200" role="presentation">
+<defs><radialGradient id="lunarSurface" cx="34%" cy="27%" r="78%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".48" stop-color="#e9e4d9"/><stop offset=".82" stop-color="#c9c5bc"/><stop offset="1" stop-color="#96938e"/></radialGradient><clipPath id="moonClip"><circle cx="100" cy="100" r="76"/></clipPath></defs>
+<circle cx="100" cy="100" r="82" fill="#e7dfcc" opacity=".08"/>
+<circle class="lit" cx="100" cy="100" r="76"/>
+<g clip-path="url(#moonClip)"><circle class="crater" cx="65" cy="63" r="13"/><circle class="crater-light" cx="61" cy="58" r="8"/><circle class="crater" cx="125" cy="77" r="19"/><circle class="crater-light" cx="119" cy="70" r="11"/><circle class="crater" cx="87" cy="125" r="10"/><circle class="crater-light" cx="83" cy="121" r="6"/><circle class="crater" cx="145" cy="139" r="12"/><circle class="crater-light" cx="140" cy="134" r="7"/><circle class="crater" cx="52" cy="145" r="7"/><circle class="crater" cx="105" cy="42" r="5"/><circle class="crater" cx="160" cy="95" r="5"/></g>
+<circle class="shadow" cx="100" cy="100" r="76"/>
+</svg><div class="phase-label">Full Moon</div>
+</div></div>
+</div>
+<button class="skip" id="skip" type="button">Skip animation</button>
+<main>
+<article class="poster" aria-label="New Moon Social invitation">
+<h1 class="word">NEW</h1>
+<p class="copy logistics one">Friday, January 8, 2027 | please arrive around 7pm | 2–3 hours | light bites &amp; libations<span class="dress">dress: whimsical, witchy, wild (please wear socks tho ty) | RSVP by 1/2</span></p>
+<h2 class="word">MOON</h2>
+<p class="copy two"><span class="sentence">A plea for your presence on this inaugural New Moon Social night.</span><span class="sentence">You were specially selected for this soirée, so sincerely seeking your self, soul, and spirit.</span><span class="sentence">It will be a celestial circle of celebration, connection, community, creativity, and convergence.</span></p>
+<h2 class="word">SOCIAL</h2>
+<p class="copy three">If you're still interested and maybe a little intrigued...<br><a class="continue" href="norms.html">continue here →</a></p>
+</article>
+</main>
+<script>
+const canvas=document.getElementById('starfield'),ctx=canvas.getContext('2d');
+let seed=20270108;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+function drawStars(){const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const count=Math.round(w*h/1050);for(let i=0;i<count;i++){const x=rand()*w,y=rand()*h,r=rand()<.94?rand()*.8+.25:rand()*1.45+.8,a=.32+rand()*.65;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(224,234,255,'+a+')';ctx.shadowBlur=r>1.1?7:0;ctx.shadowColor='#dce8ff';ctx.fill()}ctx.shadowBlur=0;for(let i=0;i<34;i++){const x=rand()*w,y=rand()*h,r=rand()*1.25+.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(255,244,220,'+(.45+rand()*.45)+')';ctx.fill()}}
+drawStars();addEventListener('resize',drawStars);
+const moon=document.getElementById('moon'),label=moon.querySelector('.phase-label'),shadow=moon.querySelector('.shadow');
+const phases=[['Full Moon',0,0],['Waning Gibbous',-18,.13],['Third Quarter',-39,.5],['Waning Crescent',-91,.78],['New Moon',0,1]];
+const start=performance.now()+500,duration=10800;
+function tick(now){const t=Math.max(0,Math.min(1,(now-start)/duration));const i=Math.min(4,Math.floor(t*5));label.textContent=phases[i][0];if(t<1)requestAnimationFrame(tick);else label.textContent=''}
+requestAnimationFrame(tick);
+document.getElementById('skip').addEventListener('click',()=>{document.body.classList.add('skip-animation');document.getElementById('skip').hidden=true});
+</script>
+</body></html>
