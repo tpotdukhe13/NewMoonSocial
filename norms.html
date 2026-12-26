@@ -26,11 +26,10 @@ h1 span{display:inline}
 .opening p{max-width:690px;margin:0 auto;color:#f1f4fc;font-size:clamp(.95rem,2vw,1.12rem);line-height:1.8;letter-spacing:.015em;text-shadow:0 0 16px rgba(190,210,245,.18)}
 .opening p span{display:block}
 .manifesto{position:relative;isolation:isolate;padding:.85rem .25rem 1rem;min-height:5.5rem}
- .manifesto-line{position:relative;z-index:2;max-width:390px;margin:0 auto;color:#f7f3e9;font-family:"Bodoni Moda",Didot,serif;font-size:clamp(1.2rem,3vw,1.75rem);font-weight:500;line-height:1.28;letter-spacing:.025em;text-wrap:balance;text-shadow:0 0 22px rgba(223,231,255,.16)}
+ .manifesto-line{position:relative;z-index:2;width:100%;max-width:none;margin:0 auto;color:#f7f3e9;font-family:"Bodoni Moda",Didot,serif;font-size:clamp(.95rem,4.4vw,1.75rem);font-weight:500;line-height:1.28;letter-spacing:.025em;white-space:nowrap;text-align:center;text-shadow:0 0 22px rgba(223,231,255,.16)}
 .manifesto-word{display:inline-block;opacity:0;transform:translateY(34px) scale(.82) rotateX(-32deg);filter:blur(9px);transform-origin:50% 100%}
-.manifesto.in-view .manifesto-word{animation:word-arrive .65s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.85s + var(--word-order, 0) * .04s)}
-.manifesto-line:first-child .manifesto-word:nth-of-type(1){--word-order:0}.manifesto-line:first-child .manifesto-word:nth-of-type(2){--word-order:1}.manifesto-line:first-child .manifesto-word:nth-of-type(3){--word-order:2}.manifesto-line:first-child .manifesto-word:nth-of-type(4){--word-order:3}.manifesto-line:first-child .manifesto-word:nth-of-type(5){--word-order:4}.manifesto-line:first-child .manifesto-word:nth-of-type(6){--word-order:5}.manifesto-line:first-child .manifesto-word:nth-of-type(7){--word-order:6}
-.manifesto-line:nth-child(2) .manifesto-word:nth-of-type(1){--word-order:7}.manifesto-line:nth-child(2) .manifesto-word:nth-of-type(2){--word-order:8}.manifesto-line:nth-child(2) .manifesto-word:nth-of-type(3){--word-order:9}.manifesto-line:nth-child(2) .manifesto-word:nth-of-type(4){--word-order:10}.manifesto-line:nth-child(2) .manifesto-word:nth-of-type(5){--word-order:11}.manifesto-line:nth-child(2) .manifesto-word:nth-of-type(6){--word-order:12}.manifesto-line:nth-child(2) .manifesto-word:nth-of-type(7){--word-order:13}
+.manifesto.in-view .manifesto-word,.manifesto.in-view .manifesto-dash{animation:word-arrive .65s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.85s + var(--word-order, 0) * .04s)}
+.manifesto-dash{color:var(--gold);opacity:0}
 .manifesto-dash{color:var(--gold);opacity:0}.manifesto.in-view .manifesto-dash{animation:word-arrive 1s 1.62s forwards}
 .manifesto-aura{position:absolute;z-index:1;left:50%;top:50%;width:4rem;height:4rem;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.15);background:radial-gradient(circle,rgba(233,199,125,.3),rgba(117,150,214,.13) 38%,transparent 72%);filter:blur(8px);pointer-events:none}
 .manifesto.in-view .manifesto-aura{animation:aura-bloom 2.8s 0s cubic-bezier(.16,1,.3,1) forwards}
@@ -73,7 +72,12 @@ footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 <a class="back" href="index.html">← Back to the invitation</a>
 <header class="opening">
 <h1><span>This is not a dinner party, </span><span>networking event, </span><span>or </span><span>performance.</span></h1>
-<div class="manifesto" aria-label="This is a place to practice matriarchy. Women’s voices and experiences are centered here."><p class="manifesto-line"><span class="manifesto-word">This</span> <span class="manifesto-word">is</span> <span class="manifesto-word">a</span> <span class="manifesto-word">place</span><br> <span class="manifesto-word">to</span> <span class="manifesto-word">practice</span> <span class="manifesto-word">matriarchy</span><span class="manifesto-dash">.</span></p><p class="manifesto-line"><span class="manifesto-word">Women’s</span> <span class="manifesto-word">voices</span> <span class="manifesto-word">&amp;</span> <span class="manifesto-word">experiences</span><br> <span class="manifesto-word">are</span> <span class="manifesto-word">centered</span> <span class="manifesto-word">here.</span></p><div class="manifesto-aura" aria-hidden="true"></div></div><div class="comet comet-one" aria-hidden="true"></div><div class="comet comet-two" aria-hidden="true"></div><div class="comet comet-three" aria-hidden="true"></div>
+<div class="manifesto" aria-label="This is a place. To practice matriarchy. Women’s voices and experiences are centered here.">
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:0">This</span> <span class="manifesto-word" style="--word-order:1">is</span> <span class="manifesto-word" style="--word-order:2">a</span> <span class="manifesto-word" style="--word-order:3">place</span></p>
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:4">to</span> <span class="manifesto-word" style="--word-order:5">practice</span> <span class="manifesto-word" style="--word-order:6">matriarchy</span><span class="manifesto-dash" style="--word-order:7">.</span></p>
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:8">Women’s</span> <span class="manifesto-word" style="--word-order:9">voices</span> <span class="manifesto-word" style="--word-order:10">&amp;</span> <span class="manifesto-word" style="--word-order:11">experiences</span></p>
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:12">are</span> <span class="manifesto-word" style="--word-order:13">centered</span> <span class="manifesto-word" style="--word-order:14">here.</span></p>
+<div class="manifesto-aura" aria-hidden="true"></div></div><div class="comet comet-one" aria-hidden="true"></div><div class="comet comet-two" aria-hidden="true"></div><div class="comet comet-three" aria-hidden="true"></div>
 </header>
 <section class="section" aria-labelledby="practice-title">
 <h2 class="section-title" id="practice-title">How We Practice</h2>
@@ -102,7 +106,6 @@ footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 <p>Please Venmo or Zelle me; any questions, text me.</p>
 </section>
 <footer>
-<a class="next" href="index.html">← Return to the invitation</a>
 <a class="next" href="intake.html">Continue to the intake questionnaire →</a>
 </footer>
 </main>
