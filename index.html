@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#dce2ee;--silver-dim:#b7c0d1}
+:root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#eef2fa;--silver-dim:#d0d9e9}
 *{box-sizing:border-box}html{background:var(--night);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--silver);background:radial-gradient(ellipse at 50% 25%,#101a32 0%,#070d1d 34%,#02040c 78%);font-family:"DM Sans",sans-serif}
-.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+body{position:relative;margin:0;min-height:100vh;overflow-x:hidden;color:var(--silver);background:radial-gradient(ellipse at 50% 25%,#101a32 0%,#070d1d 34%,#02040c 78%);font-family:"DM Sans",sans-serif}
+.sky{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:0}
 #starfield{position:absolute;inset:0;width:100%;height:100%;opacity:1;z-index:1;mix-blend-mode:screen;filter:brightness(2.2);animation:none}
 .constellation{position:absolute;inset:0;width:100%;height:100%;opacity:1;z-index:2;filter:drop-shadow(0 0 7px rgba(195,216,255,.48));animation:none}
 .constellation path{fill:none;stroke:rgba(206,220,248,.78);stroke-width:1.8;vector-effect:non-scaling-stroke}
@@ -56,7 +56,7 @@ main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:cent
 .word-moon{animation-delay:12.4s}
 .word-social{animation-delay:14.8s}
 @keyframes word-in{to{opacity:1;transform:translateY(0) scale(1)}}
-.copy{max-width:880px;margin:1.2rem auto 2.2rem;color:var(--silver);font-family:"Hits","DM Sans",sans-serif;font-size:clamp(.78rem,1.3vw,.96rem);font-weight:400;line-height:1.8;letter-spacing:.035em;text-shadow:0 0 18px rgba(201,218,248,.17);opacity:0;animation:copy-in 1.45s ease forwards}
+.copy{max-width:880px;margin:1.2rem auto 2.2rem;color:#f0f3fa;font-family:"Hits","DM Sans",sans-serif;font-size:clamp(.78rem,1.3vw,.96rem);font-weight:400;line-height:1.8;letter-spacing:.035em;text-shadow:0 1px 10px rgba(205,220,248,.28),0 0 22px rgba(201,218,248,.2);opacity:0;animation:copy-in 1.45s ease forwards}
 .copy.one{animation-delay:11.5s}
 .copy.two{animation-delay:13.7s}
 .copy.three{animation-delay:16.1s}
@@ -66,8 +66,23 @@ main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:cent
 .continue{display:inline-block;margin-top:.55rem;padding-bottom:5px;border-bottom:1px solid rgba(220,226,238,.48);color:var(--silver);font-size:.85rem;font-weight:500;text-decoration:none;letter-spacing:.035em}
 .continue{border-color:rgba(233,199,125,.75);border-radius:999px;padding:10px 22px;margin-top:1rem;background:radial-gradient(ellipse at center,rgba(233,199,125,.13),rgba(233,199,125,.025) 70%);box-shadow:0 0 10px rgba(233,199,125,.32),0 0 26px rgba(233,199,125,.2),inset 0 0 12px rgba(233,199,125,.08);text-shadow:0 0 12px rgba(255,225,157,.42);transition:all .35s ease}
 .continue:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 16px rgba(255,226,160,.65),0 0 42px rgba(233,199,125,.35)}
-.sentence{display:block}
-@media(max-width:600px){.moon{top:88%;width:112px}.poster{padding-top:4rem}.word{font-size:clamp(3.45rem,16vw,6rem)}.copy{margin:1rem auto 1.8rem}.skip{right:12px;top:12px}}
+.sentence{display:block}.logistics .sentence{margin:.15rem 0}
+@media(max-width:600px){
+.moon{top:88%;width:112px}
+main{align-items:flex-start;padding:3.8rem 20px 5rem}
+.poster{padding:3rem 0 4rem;width:100%;max-width:520px}
+.word{font-size:clamp(3.45rem,16vw,6rem);margin:.2rem 0}
+.copy{max-width:360px;margin:1.5rem auto 3.1rem;font-size:.91rem;line-height:1.75;letter-spacing:.015em}
+.logistics{max-width:355px;margin:1.45rem auto 3.4rem;font-size:.86rem;line-height:1.65}
+.logistics .sentence{margin:.55rem 0}
+.invitation-copy{max-width:350px;margin:1.6rem auto 3.4rem;text-align:center}
+.invitation-copy .sentence{display:inline}
+.invitation-copy .sentence + .sentence:before{content:" "}
+.skip{right:12px;top:12px}
+.constellation.desktop-sky{display:none}
+.constellation.mobile-sky{display:block}
+}
+.constellation.mobile-sky{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}.moon{display:none}.word,.copy{opacity:1;transform:none}}
 body.skip-animation .moon,body.skip-animation .new-moon-arrival{display:none}
 body.skip-animation #starfield,body.skip-animation .constellation{opacity:1;animation:none}
@@ -78,14 +93,17 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 .copy{animation:none;opacity:1}
 .reveal{opacity:0;filter:blur(5px);transform:translateY(12px);animation:reveal-rise .9s cubic-bezier(.2,.7,.25,1) forwards}
 @keyframes reveal-rise{to{opacity:1;filter:blur(0);transform:translateY(0)}}
-.word-new{animation-delay:11.6s}.word-moon{animation-delay:12.4s}.word-social{animation-delay:13.2s}
-.line-a{animation-delay:14.15s}.line-b{animation-delay:14.85s}.line-c{animation-delay:15.55s}.line-d{animation-delay:16.25s}.line-e{animation-delay:16.95s}.line-g{animation-delay:17.65s}
+/* One clear sequence: title words first, then each copy block. */
+.word-new{animation-delay:11.6s}.word-moon{animation-delay:12.65s}.word-social{animation-delay:13.7s}
+.logistics .line-a{animation-delay:14.85s}.logistics .line-b{animation-delay:15.65s}.logistics .line-c{animation-delay:16.45s}
+.invitation-copy{opacity:0;animation:reveal-rise 1s ease 17.35s forwards}
+.line-g{animation-delay:18.9s}
 .phrase{display:inline-block;position:relative}
-.phrase-presence{animation:phrase-unfold 1.1s cubic-bezier(.2,.7,.2,1) 15.6s both}
-.phrase-inaugural{animation:phrase-track 1.15s ease 16.3s both}
-.phrase-selected{animation:phrase-rise 1.1s ease 16.4s both}
-.phrase-self{animation:phrase-unfold 1.3s cubic-bezier(.2,.7,.2,1) 16.9s both}
-.phrase-cosmic{animation:phrase-track 1.3s ease 17.0s both}
+.phrase-presence{animation:none}
+.phrase-inaugural{animation:none}
+.phrase-selected{animation:none}
+.phrase-self{animation:none}
+.phrase-cosmic{animation:none}
 @keyframes phrase-unfold{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-7px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
 @keyframes phrase-track{from{opacity:0;letter-spacing:.2em;filter:blur(3px)}to{opacity:1;letter-spacing:inherit;filter:blur(0)}}
 @keyframes phrase-rise{from{opacity:0;transform:translateY(8px) rotate(-1deg)}to{opacity:1;transform:none}}
@@ -104,9 +122,9 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 
 
 .detail-time,.detail-offering,.detail-socks{display:inline-block;position:relative}
-.detail-time{animation:detail-pop .85s cubic-bezier(.2,.8,.2,1) 14.15s both}
-.detail-offering{animation:detail-unfurl 1.1s ease 14.4s both}
-.detail-socks{animation:detail-drift 1.1s ease 14.95s both}
+.detail-time{animation:none}
+.detail-offering{animation:none}
+.detail-socks{animation:none}
 @keyframes detail-pop{0%{opacity:0;transform:translateY(-9px) scale(.88);letter-spacing:.18em}65%{opacity:1;transform:translateY(2px) scale(1.06)}100%{opacity:1;transform:none;letter-spacing:inherit}}
 @keyframes detail-unfurl{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-6px)}to{opacity:1;clip-path:inset(0);transform:none}}
 @keyframes detail-drift{from{opacity:0;transform:translateY(7px) rotate(-1deg);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -117,13 +135,19 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 <body>
 <div class="sky" aria-hidden="true">
 <canvas id="starfield"></canvas>
-<svg class="constellation" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<svg class="constellation desktop-sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <!-- Ursa Major / Big Dipper -->
 <g><path d="M175 205 L225 178 L280 194 L315 242 L275 290 L218 276 L175 205 M315 242 L370 228 L420 255"/><circle cx="175" cy="205" r="2.2"/><circle cx="225" cy="178" r="2.2"/><circle cx="280" cy="194" r="2.2"/><circle cx="315" cy="242" r="2.2"/><circle cx="275" cy="290" r="2.2"/><circle cx="218" cy="276" r="2.2"/><circle cx="370" cy="228" r="2.2"/><circle cx="420" cy="255" r="2.2"/></g>
 <!-- Cassiopeia -->
 <g><path d="M1010 180 L1065 230 L1120 175 L1180 235 L1240 190"/><circle cx="1010" cy="180" r="2.2"/><circle cx="1065" cy="230" r="2.2"/><circle cx="1120" cy="175" r="2.2"/><circle cx="1180" cy="235" r="2.2"/><circle cx="1240" cy="190" r="2.2"/></g>
 <!-- Orion -->
 <g><path d="M690 590 L755 570 L820 590 M755 570 L770 645 L800 670 L835 645 M770 645 L735 710 L715 770 M800 670 L845 725 L865 780"/><circle cx="690" cy="590" r="2.5"/><circle cx="755" cy="570" r="2.5"/><circle cx="820" cy="590" r="2.5"/><circle cx="770" cy="645" r="2"/><circle cx="800" cy="670" r="2"/><circle cx="835" cy="645" r="2"/><circle cx="735" cy="710" r="2.5"/><circle cx="715" cy="770" r="2.5"/><circle cx="845" cy="725" r="2.5"/><circle cx="865" cy="780" r="2.5"/></g>
+</svg>
+<svg class="constellation mobile-sky" viewBox="0 0 390 1500" preserveAspectRatio="none" aria-hidden="true">
+<!-- Mobile sky map, vertically spaced while preserving the constellations' relative left/right positions. -->
+<g><path d="M38 115 L78 82 L125 105 L150 160 L112 205 L65 185 L38 115 M150 160 L195 145 L232 178"/><circle cx="38" cy="115" r="2.4"/><circle cx="78" cy="82" r="2.4"/><circle cx="125" cy="105" r="2.4"/><circle cx="150" cy="160" r="2.4"/><circle cx="112" cy="205" r="2.4"/><circle cx="65" cy="185" r="2.4"/><circle cx="195" cy="145" r="2.4"/><circle cx="232" cy="178" r="2.4"/></g>
+<g><path d="M235 520 L270 565 L305 510 L340 570 L375 530"/><circle cx="235" cy="520" r="2.5"/><circle cx="270" cy="565" r="2.5"/><circle cx="305" cy="510" r="2.5"/><circle cx="340" cy="570" r="2.5"/><circle cx="375" cy="530" r="2.5"/></g>
+<g><path d="M115 1000 L160 980 L205 1000 M160 980 L172 1050 L195 1080 L220 1050 M172 1050 L145 1120 L130 1185 M195 1080 L230 1130 L245 1200"/><circle cx="115" cy="1000" r="2.7"/><circle cx="160" cy="980" r="2.7"/><circle cx="205" cy="1000" r="2.7"/><circle cx="172" cy="1050" r="2.2"/><circle cx="195" cy="1080" r="2.2"/><circle cx="220" cy="1050" r="2.2"/><circle cx="145" cy="1120" r="2.7"/><circle cx="130" cy="1185" r="2.7"/><circle cx="230" cy="1130" r="2.7"/><circle cx="245" cy="1200" r="2.7"/></g>
 </svg>
 <div class="intro-vignette"></div>
 <div class="moon-track"><div class="moon play" id="moon">
@@ -142,14 +166,15 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 <article class="poster" aria-label="New Moon Social invitation">
 <h1 class="word word-new">NEW</h1>
 <div class="copy logistics">
-<p class="sentence reveal line-a">Friday, January 8, 2027 | please arrive around <span class="detail-time">7pm</span> | 2–3 hours | <span class="detail-offering">light bites &amp; libations</span></p>
-<p class="sentence reveal line-b">dress: whimsical, witchy, wild (<span class="detail-socks">please wear socks tho ty</span>) | RSVP by 1/2</p>
+<p class="sentence reveal line-a">Friday, January 8, 2027 | please arrive around <span class="detail-time">7pm</span></p>
+<p class="sentence reveal line-b">2–3 hours | <span class="detail-offering">light bites &amp; libations</span> | RSVP by 1/2</p>
+<p class="sentence reveal line-c">dress: whimsical, witchy, wild (<span class="detail-socks">please wear socks tho ty</span>)</p>
 </div>
 <h2 class="word word-moon">MOON</h2>
-<div class="copy">
-<p class="sentence reveal line-c"><span class="phrase phrase-presence">A plea for your presence</span> on this <span class="phrase phrase-inaugural">inaugural</span> New Moon Social night.</p>
-<p class="sentence reveal line-d">You were <span class="phrase phrase-selected">specially selected</span> for this soirée, so sincerely seeking <span class="phrase phrase-self">your self, soul, and spirit</span>.</p>
-<p class="sentence reveal line-e">It will be a <span class="phrase phrase-cosmic">cosmic circle</span> of celebration, connection, community, creativity, and convergence.</p>
+<div class="copy invitation-copy">
+<p class="sentence">A plea for your presence on this inaugural New Moon Social night.</p>
+<p class="sentence">You were specially selected for this soirée, so sincerely seeking your self, soul, and spirit.</p>
+<p class="sentence">It will be a cosmic circle of celebration, connection, community, creativity, and convergence.</p>
 </div>
 <h2 class="word word-social">SOCIAL</h2>
 <p class="copy sentence reveal line-g">If you're still <span class="sparkle-word">interested</span> and maybe a little <span class="sparkle-word">intrigued</span>...</p>
@@ -159,8 +184,8 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 <script>
 const canvas=document.getElementById('starfield'),ctx=canvas.getContext('2d');
 let seed=20270108;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-function drawStars(){const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const count=Math.round(w*h/650);for(let i=0;i<count;i++){const x=rand()*w,y=rand()*h,r=rand()<.88?rand()*1.05+.45:rand()*1.8+1.05,a=.52+rand()*.48;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(224,234,255,'+a+')';ctx.shadowBlur=r>1.1?7:0;ctx.shadowColor='#dce8ff';ctx.fill()}ctx.shadowBlur=0;for(let i=0;i<34;i++){const x=rand()*w,y=rand()*h,r=rand()*1.25+.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(255,244,220,'+(.45+rand()*.45)+')';ctx.fill()}}
-drawStars();addEventListener('resize',drawStars);
+function drawStars(){const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=Math.max(innerHeight,document.documentElement.scrollHeight);canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const count=Math.round(w*h/650);for(let i=0;i<count;i++){const x=rand()*w,y=rand()*h,r=rand()<.88?rand()*1.05+.45:rand()*1.8+1.05,a=.52+rand()*.48;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(224,234,255,'+a+')';ctx.shadowBlur=r>1.1?7:0;ctx.shadowColor='#dce8ff';ctx.fill()}ctx.shadowBlur=0;for(let i=0;i<34;i++){const x=rand()*w,y=rand()*h,r=rand()*1.25+.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(255,244,220,'+(.45+rand()*.45)+')';ctx.fill()}}
+drawStars();addEventListener('resize',drawStars);new ResizeObserver(drawStars).observe(document.body);
 document.getElementById('skip').addEventListener('click',()=>{document.body.classList.add('skip-animation');document.getElementById('skip').hidden=true});
 </script>
 </body></html>
