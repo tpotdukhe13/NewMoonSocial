@@ -25,8 +25,7 @@ header{text-align:center;margin-bottom:2rem}h1{margin:0 0 .6rem;color:var(--gold
 <body>
 <div class="sky" aria-hidden="true"><div class="stars"></div></div>
 <main>
-<div id="before-day" style="text-align:center;padding:3rem 1rem;color:var(--silver-dim);font-family:\"Bodoni Moda\",Didot,serif;font-size:1.2rem;">Please come back the morning of the New Moon Social.</div>
-<div id="day-content" hidden>
+<div id="day-content">
 <header><h1>Refreshers &amp; Roadmap</h1></header>
 <div class="details"><span>Friday, January 8, 2027</span><span>Arrival around 7:00 PM</span><span>2–3 hours</span></div>
 <section class="refreshers" aria-labelledby="refreshers-title"><h2 id="refreshers-title">refreshers</h2><ul>
@@ -37,22 +36,14 @@ header{text-align:center;margin-bottom:2rem}h1{margin:0 0 .6rem;color:var(--gold
 <li>Feel free to bring your journal if you’d like.</li>
 </ul></section>
 <section class="timeline" aria-label="Gathering itinerary">
-<article class="stop"><div class="time">7:00–7:30</div><div><h2>Arrive &amp; Settle</h2><p>A welcome drink, a little bite, and an individual reflection to ease into the evening.</p></div></article>
-<article class="stop"><div class="time">7:30–8:30</div><div><h2>Connect</h2><p>Our connection circle. We’ll pause for a sparkling toast to individual wins and share a mini main bite along the way.</p></div></article>
-<article class="stop"><div class="time">8:30</div><div><h2>Elevate</h2><p>A moment to recognize what we are building together and what we want to carry forward.</p></div></article>
-<article class="stop"><div class="time">9:00 onward</div><div><h2>Create &amp; Play</h2><p>A warm drink, a sweet bite, and a creative play element. Guests may begin heading out whenever they need to.</p></div></article>
-<article class="stop"><div class="time">By 10:00</div><div><h2>Close</h2><p>A formal closing and gentle departure.</p></div></article>
+<article class="stop"><div class="time">7:00 PM</div><div><h2>Arrive &amp; Settle</h2><p>A welcome drink, a bite, and a moment to settle in.</p></div></article>
+<article class="stop"><div class="time">7:30 PM</div><div><h2>Connect</h2><p>A connection circle and a toast to individual wins.</p></div></article>
+<article class="stop"><div class="time">8:30 PM</div><div><h2>Elevate</h2><p>A pause to recognize what we are building together.</p></div></article>
+<article class="stop"><div class="time">9:00 PM</div><div><h2>Create &amp; Play</h2><p>A little creative play, with something warm and sweet.</p></div></article>
+<article class="stop"><div class="time">10:00 PM</div><div><h2>Close</h2><p>A brief closing to bring the evening together.</p></div></article>
 </section>
 <nav class="nav"><a href="calendar.html">← Previous: Moon Calendar</a></nav>
 </div>
 </main>
-<script>
-(function(){
- const chicagoDate=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- const ready=chicagoDate>="2027-01-08";
- document.getElementById("before-day").hidden=ready;
- document.getElementById("day-content").hidden=!ready;
-})();
-</script>
 </body>
 </html>
