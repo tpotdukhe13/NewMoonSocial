@@ -11,8 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#eef2fa;--silver-dim:#cbd5e6}
-*{box-sizing:border-box}
-html{min-height:100%;background:var(--night);scroll-behavior:smooth}
+*{box-sizing:border-box}html{min-height:100%;background:var(--night);scroll-behavior:smooth}
 body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--silver);background:radial-gradient(ellipse at 50% 8%,#15213b 0%,#080f20 38%,#02040c 82%);font-family:"DM Sans",sans-serif}
 .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.78}
 .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 8% 13%,#fff 99%,transparent),radial-gradient(1px 1px at 21% 38%,#dce8ff 99%,transparent),radial-gradient(1.5px 1.5px at 35% 17%,#fff 99%,transparent),radial-gradient(1px 1px at 49% 55%,#e5edff 99%,transparent),radial-gradient(1px 1px at 67% 21%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 83% 44%,#fff 99%,transparent),radial-gradient(1px 1px at 92% 12%,#dce8ff 99%,transparent),radial-gradient(1px 1px at 13% 76%,#fff 99%,transparent),radial-gradient(1px 1px at 76% 82%,#fff 99%,transparent);background-size:390px 330px;opacity:.65}
@@ -21,15 +20,17 @@ main{position:relative;z-index:1;width:min(100% - 40px,820px);margin:0 auto;padd
 .back{display:inline-block;margin-bottom:3rem;color:var(--silver-dim);font-size:.72rem;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;transition:color .25s ease}
 .back:hover{color:var(--gold-hi)}
 .opening{text-align:center;margin:0 auto clamp(3.2rem,8vh,5.5rem);max-width:760px}
-h1{margin:0 auto 1.2rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(2rem,5.5vw,3.6rem);font-weight:600;line-height:1.12;letter-spacing:.015em;text-shadow:0 0 25px rgba(233,199,125,.17)}
-.opening p{max-width:690px;margin:0 auto;color:#f1f4fc;font-size:clamp(.95rem,2vw,1.12rem);line-height:1.9;letter-spacing:.015em;text-shadow:0 0 16px rgba(190,210,245,.18)}
+h1{margin:0 auto 1.2rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(1.8rem,4.6vw,3.1rem);font-weight:500;line-height:1.2;letter-spacing:.005em;text-shadow:0 0 25px rgba(233,199,125,.17)}
+.opening p{max-width:690px;margin:0 auto;color:#f1f4fc;font-size:clamp(.95rem,2vw,1.12rem);line-height:1.8;letter-spacing:.015em;text-shadow:0 0 16px rgba(190,210,245,.18)}
+.opening p span{display:block}
 .section{margin:0 auto 3.8rem}
-.section-title{margin:0 0 1.7rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(1.55rem,4vw,2.2rem);font-weight:500;letter-spacing:.035em;text-align:center}
+.section-title{margin:0 0 1.7rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(1.55rem,4vw,2.2rem);font-weight:500;letter-spacing:.015em;text-align:center}
 .principles{display:grid;gap:1.35rem;max-width:700px;margin:0 auto}
 .principle{padding:0 0 1.15rem;border-bottom:1px solid rgba(190,207,239,.15);text-align:center}
 .principle:last-child{border-bottom:0}
-.principle h3{margin:0 0 .4rem;color:#f8e7bd;font-size:.94rem;font-weight:600;letter-spacing:.035em}
-.principle p{margin:0;color:var(--silver-dim);font-size:.91rem;line-height:1.75}
+.principle h3{margin:0 0 .25rem;color:#f8e7bd;font-size:.94rem;font-weight:600;letter-spacing:.025em}
+.principle h3::after{content:":"}
+.principle p{margin:0;color:var(--silver-dim);font-size:.84rem;line-height:1.75;font-weight:400}
 .rules{max-width:690px;margin:0 auto;padding:0;list-style:none}
 .rules li{position:relative;margin:0 0 1rem;padding-left:1.4rem;color:var(--silver-dim);font-size:.93rem;line-height:1.8}
 .rules li::before{content:"✦";position:absolute;left:0;top:.05rem;color:var(--gold);font-size:.72rem}
@@ -37,10 +38,10 @@ h1{margin:0 auto 1.2rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;
 .cost h2{margin:0 0 .6rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1.7rem;font-weight:500}
 .amount{margin:0 0 .55rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:2.2rem}
 .cost p:last-child{margin:0;color:var(--silver-dim);font-size:.9rem;line-height:1.7}
-footer{text-align:center}
+footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 .next{display:inline-block;padding:12px 25px;border:1px solid rgba(233,199,125,.72);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.12),rgba(233,199,125,.02) 72%);box-shadow:0 0 18px rgba(233,199,125,.16);font-size:.82rem;letter-spacing:.04em;text-decoration:none;transition:all .3s ease}
 .next:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 28px rgba(233,199,125,.3)}
-@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.rules li{font-size:.9rem;margin-bottom:.85rem}}
+@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.rules li{font-size:.9rem;margin-bottom:.85rem}footer{flex-direction:column;align-items:stretch;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -48,58 +49,39 @@ footer{text-align:center}
 <div class="sky" aria-hidden="true"><div class="stars"></div><div class="glow"></div></div>
 <main>
 <a class="back" href="index.html">← Back to the invitation</a>
-
 <header class="opening">
-<h1>THIS IS NOT A DINNER PARTY, NETWORKING EVENT, COMPETITION, OR PERFORMANCE.</h1>
-<p>This is a place to practice matriarchy - women's voices &amp; experiences are centered here.</p>
+<h1>This is not a dinner party, networking event, competition, or performance.</h1>
+<p>This is a place to practice matriarchy<span>women's voices &amp; experiences are centered here.</span></p>
 </header>
-
 <section class="section" aria-labelledby="practice-title">
-<h2 class="section-title" id="practice-title">HOW WE PRACTICE</h2>
+<h2 class="section-title" id="practice-title">How We Practice</h2>
 <div class="principles">
-<article class="principle">
-<h3>Participate, don't perform</h3>
-<p>The right to pass will always be respected.</p>
-</article>
-<article class="principle">
-<h3>Be mindful of impact, not just intention</h3>
-<p>Listen liberally and adjust accordingly.</p>
-</article>
-<article class="principle">
-<h3>Confidentiality with care</h3>
-<p>Stories are welcomed to be taken forward, specifics, not so much.</p>
-</article>
-<article class="principle">
-<h3>Step up, step back</h3>
-<p>Contribute when your experience lends to the discussion, make space when someone else does too.</p>
-</article>
-<article class="principle">
-<h3>Curiosity over judgment</h3>
-<p>We're not here to criticize - we have other c words to cover.</p>
-</article>
+<article class="principle"><h3>Participate, don't perform</h3><p>The right to pass will always be respected.</p></article>
+<article class="principle"><h3>Be mindful of impact, not just intention</h3><p>Listen liberally and adjust accordingly.</p></article>
+<article class="principle"><h3>Confidentiality with care</h3><p>Stories are welcomed to be taken forward, specifics, not so much.</p></article>
+<article class="principle"><h3>Step up, step back</h3><p>Contribute when your experience lends to the discussion, make space when someone else does too.</p></article>
+<article class="principle"><h3>Curiosity over judgment</h3><p>We're not here to criticize - we have other c words to cover.</p></article>
 </div>
 </section>
-
 <section class="section" aria-labelledby="house-rules-title">
-<h2 class="section-title" id="house-rules-title">HOUSE RULES</h2>
+<h2 class="section-title" id="house-rules-title">House Rules</h2>
 <ul class="rules">
-<li>Shoes off, minds open please.</li>
+<li>Shoes off, please; minds open.</li>
 <li>Leave room for spontaneity, silliness, and the superficial.</li>
-<li>We can do more together than we can alone, but we all follow our own paths at our own paces.</li>
 <li>We show up, share among, and salute to our fellow circle mates here.</li>
-<li>Please communicate any changes to your RSVP on a timely basis or you may not be invited back.</li>
+<li>We can do more together than we can alone, but we all follow our own paths at our own paces.</li>
 <li>By joining, you agree to the above to help make this a space you'd want to return to.</li>
+<li>Please communicate any changes to your RSVP on a timely basis or you may not be invited back.</li>
 </ul>
 </section>
-
 <section class="cost" aria-labelledby="cost-title">
-<h2 id="cost-title">COST OF ENTRY</h2>
+<h2 id="cost-title">Cost of Entry</h2>
 <p class="amount">$5 per person</p>
 <p>Please Venmo or Zelle me; any questions, text me.</p>
 </section>
-
 <footer>
 <a class="next" href="index.html">← Return to the invitation</a>
+<a class="next" href="intake.html">Continue to the intake questionnaire →</a>
 </footer>
 </main>
 </body>
