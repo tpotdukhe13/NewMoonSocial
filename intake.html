@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02040c">
+<meta name="description" content="A few things to share before we gather at New Moon Social.">
+<title>Before We Gather | New Moon Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#eef2fa;--silver-dim:#cbd5e6}
+*{box-sizing:border-box}html{min-height:100%;background:var(--night);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--silver);background:radial-gradient(ellipse at 50% 8%,#15213b 0%,#080f20 38%,#02040c 82%);font-family:"DM Sans",sans-serif}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.78}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 8% 13%,#fff 99%,transparent),radial-gradient(1px 1px at 21% 38%,#dce8ff 99%,transparent),radial-gradient(1.5px 1.5px at 35% 17%,#fff 99%,transparent),radial-gradient(1px 1px at 49% 55%,#e5edff 99%,transparent),radial-gradient(1px 1px at 67% 21%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 83% 44%,#fff 99%,transparent),radial-gradient(1px 1px at 92% 12%,#dce8ff 99%,transparent),radial-gradient(1px 1px at 13% 76%,#fff 99%,transparent),radial-gradient(1px 1px at 76% 82%,#fff 99%,transparent);background-size:390px 330px;opacity:.65}
+.glow{position:absolute;width:min(65vw,720px);aspect-ratio:1;border-radius:50%;left:50%;top:12%;transform:translateX(-50%);background:radial-gradient(circle,rgba(87,111,160,.12),transparent 68%)}
+main{position:relative;z-index:1;width:min(100% - 36px,900px);margin:0 auto;padding:clamp(2.4rem,7vh,5rem) 0 4rem}
+.back{display:inline-block;margin-bottom:2.6rem;color:var(--silver-dim);font-size:.72rem;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;transition:color .25s ease}
+.back:hover{color:var(--gold-hi)}
+header{text-align:center;margin:0 auto 2.4rem}
+h1{margin:0 0 .75rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:400;line-height:1.15;letter-spacing:.01em;text-shadow:0 0 25px rgba(233,199,125,.16)}
+header p{margin:0;color:var(--silver-dim);font-size:.95rem;line-height:1.8;letter-spacing:.015em}
+.form-shell{overflow:hidden;width:100%;border:1px solid rgba(190,207,239,.18);border-radius:12px;background:#fff;box-shadow:0 18px 70px rgba(0,0,0,.28)}
+iframe{display:block;width:100%;height:2450px;border:0;background:#fff}
+footer{display:flex;justify-content:center;margin-top:2.2rem}
+.next{display:inline-block;padding:12px 25px;border:1px solid rgba(233,199,125,.72);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.12),rgba(233,199,125,.02) 72%);box-shadow:0 0 18px rgba(233,199,125,.16);font-size:.82rem;letter-spacing:.04em;text-decoration:none;transition:all .3s ease}
+.next:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 28px rgba(233,199,125,.3)}
+@media(max-width:600px){main{padding-top:2rem}.back{margin-bottom:2rem}header{margin-bottom:1.8rem}header p{font-size:.88rem}.form-shell{border-radius:8px}iframe{height:2700px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars"></div><div class="glow"></div></div>
+<main>
+<a class="back" href="norms.html">← Back to how we gather</a>
+<header>
+<h1>Before We Gather</h1>
+<p>A few things to share before New Moon Social. Please complete the questionnaire below.</p>
+</header>
+<div class="form-shell">
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScKVhfhljTgfHo12noKO32SDOmv6rZY1WbvUV0m-V74pPPeKg/viewform?embedded=true" title="New Moon Social intake questionnaire" loading="lazy">Loading…</iframe>
+</div>
+<footer>
+<a class="next" href="norms.html">← Return to how we gather</a>
+</footer>
+</main>
+</body>
+</html>
