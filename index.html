@@ -98,7 +98,7 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 @keyframes constellation-draw{to{stroke-dashoffset:0}}
 @keyframes constellation-star{from{opacity:.9;transform:scale(1)}to{opacity:.9;transform:scale(1)}}
 @keyframes starfield-glimmer{from{opacity:.72;filter:brightness(1.8)}to{opacity:1;filter:brightness(2.7)}}
-/* One clear sequence: title words first, then each invitation sentence as a complete unit. */
+/* Staged reveals, followed by phrase-level accents. */
 .word-new{animation-delay:10.25s}.word-moon{animation-delay:11s}.word-social{animation-delay:11.75s}
 .logistics .line-a{animation-delay:12.45s}.logistics .line-b{animation-delay:13.15s}.logistics .line-c{animation-delay:13.85s}
 .invitation-copy{opacity:1;animation:none}
@@ -107,13 +107,36 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 .invitation-copy .invitation-line:nth-child(2){animation-delay:16.15s}
 .invitation-copy .invitation-line:nth-child(3){animation-delay:17.65s}
 .phrase{display:inline-block;position:relative;text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45)}
-/* The word is already visible with its sentence; this later animation only emphasizes it. */
+.phrase-presence{animation:phrase-gold 1.25s ease 15.65s both}
 .phrase-inaugural{animation:inaugural-emphasis .9s cubic-bezier(.2,.7,.2,1) 15.8s both}
+.phrase-selected{animation:phrase-gold 1.25s ease 17.15s both}
+.phrase-self{animation:phrase-gold 1.35s ease 17.45s both}
+.phrase-cosmic{animation:phrase-gold 1.25s ease 19s both}
+@keyframes phrase-gold{0%{text-shadow:0 0 5px rgba(223,235,255,.5);filter:brightness(1)}45%{text-shadow:0 0 10px rgba(255,239,190,.95),0 0 25px rgba(233,199,125,.9),0 0 42px rgba(233,199,125,.4);filter:brightness(1.35)}100%{text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45);filter:brightness(1)}}
 @keyframes inaugural-emphasis{0%{transform:scale(1);text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45)}45%{transform:scale(1.09);text-shadow:0 0 12px rgba(255,255,255,.95),0 0 30px rgba(181,207,250,.9)}100%{transform:scale(1);text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45)}}
 .line-g{animation-delay:19.1s;margin-bottom:.55rem}
-.line-h{animation-delay:20.1s;margin-top:0}
+.line-h{animation-delay:21.35s;margin-top:0}
 .continue{opacity:1;animation:none}
-@media(max-width:600px){.invitation-copy{opacity:1;animation:none}.invitation-copy .invitation-line{margin:.85rem 0;line-height:1.9}.invitation-copy .phrase{animation-duration:.9s}}
+@media(max-width:600px){
+.invitation-copy{opacity:1;animation:none}
+.invitation-copy .invitation-line{margin:.85rem 0;line-height:1.9}
+.invitation-copy .invitation-line:nth-child(3){font-size:.78rem;letter-spacing:0;line-height:1.7;white-space:nowrap}
+.invitation-copy .phrase{animation-duration:1s}
+}
+
+/* The logistics details get their own small, readable flourishes after each line arrives. */
+.detail-time{animation:detail-pop .9s cubic-bezier(.2,.7,.2,1) 12.9s both}
+.detail-offering{animation:detail-unfurl 1.05s ease 13.65s both}
+.detail-socks{display:inline-block;animation:detail-drift 1s ease 14.35s both}
+.sparkle-word{display:inline-block;position:relative}
+.ellipsis{display:inline-block;white-space:nowrap;letter-spacing:.08em;opacity:1;visibility:visible}
+.line-g .ellipsis{margin-left:.02em}
+.sparkle-word::after{content:"";position:absolute;left:-45vw;top:50%;width:34vw;height:1px;background:linear-gradient(90deg,transparent,rgba(223,235,255,.98),transparent);filter:drop-shadow(0 0 5px #e7efff);transform:rotate(-14deg);opacity:0;pointer-events:none}
+.sparkle-word:nth-of-type(1)::after{animation:shooting-star 1.15s ease-out 20.45s both}
+.sparkle-word:nth-of-type(2)::after{animation:shooting-star 1.15s ease-out 21.05s both}
+.sparkle-word::before{content:"✦";position:absolute;font-size:.55em;bottom:-.25em;left:-.65em;color:#e6edff;opacity:0;animation:twinkle 2.6s ease-in-out 20.5s 2}
+@keyframes shooting-star{0%{opacity:0;transform:translate(-15vw,-5vh) rotate(-14deg) scaleX(.1)}15%{opacity:1}100%{opacity:0;transform:translate(75vw,4vh) rotate(-14deg) scaleX(1)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.45) rotate(-20deg)}45%{opacity:.95;transform:scale(1) rotate(15deg)}60%{opacity:.15;transform:scale(.65) rotate(35deg)}}
 @keyframes phrase-unfold{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-5px);filter:blur(1.5px)}to{opacity:1;clip-path:inset(0);transform:none;filter:blur(0)}}
 @keyframes phrase-track{from{opacity:0;letter-spacing:.12em;filter:blur(2px)}to{opacity:1;letter-spacing:inherit;filter:blur(0)}}
 @keyframes phrase-rise{from{opacity:0;transform:translateY(6px) rotate(-.5deg);filter:blur(1px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -138,7 +161,7 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 @keyframes detail-pop{0%{opacity:0;transform:translateY(-9px) scale(.88);letter-spacing:.18em}65%{opacity:1;transform:translateY(2px) scale(1.06)}100%{opacity:1;transform:none;letter-spacing:inherit}}
 @keyframes detail-unfurl{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-6px)}to{opacity:1;clip-path:inset(0);transform:none}}
 @keyframes detail-drift{from{opacity:0;transform:translateY(7px) rotate(-1deg);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){.new-moon-arrival{display:none}.detail-time,.detail-offering,.detail-socks{animation:none;opacity:1}.invitation-copy .invitation-line{animation:none;opacity:1}.line-h{opacity:1}.continue{opacity:1}}
+@media(prefers-reduced-motion:reduce){.new-moon-arrival{display:none}.detail-time,.detail-offering,.detail-socks{animation:none;opacity:1}.invitation-copy .invitation-line{animation:none;opacity:1}.line-g,.line-h{animation:none;opacity:1}.sparkle-word::before,.sparkle-word::after{animation:none}.line-h{opacity:1}.continue{opacity:1}}
 
 </style>
 </head>
@@ -183,8 +206,8 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 <h2 class="word word-moon">MOON</h2>
 <div class="copy invitation-copy">
 <p class="sentence invitation-line"><span class="phrase phrase-presence">A plea for your presence</span> on this<br><span class="phrase phrase-inaugural">inaugural</span> New Moon Social night.</p>
-<p class="sentence invitation-line">You were <span class="phrase phrase-selected">specially selected</span> for this soirée, sincerely seeking <span class="phrase phrase-self">your</span> self, soul, and spirit.</p>
-<p class="sentence invitation-line">It will be a cosmic circle of celebration,<br>connection, community, creativity, &amp; convergence.</p>
+<p class="sentence invitation-line">You were <span class="phrase phrase-selected">specially selected</span> for this soirée, sincerely seeking <span class="phrase phrase-self">your self, soul, and spirit</span>.</p>
+<p class="sentence invitation-line">It will be a <span class="phrase phrase-cosmic">cosmic circle</span> of celebration,<br>connection, community, creativity, &amp; convergence.</p>
 </div>
 <h2 class="word word-social">SOCIAL</h2>
 <p class="copy sentence reveal line-g">If you're still <span class="sparkle-word">interested</span> and maybe a little <span class="sparkle-word">intrigued</span><span class="ellipsis">...</span></p>
