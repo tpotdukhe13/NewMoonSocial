@@ -91,6 +91,8 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 
 /* Staggered text choreography, with no highlighted phrase blocks. */
 .copy{animation:none;opacity:0}
+/* The logistics container must remain visible so its individually staggered lines can appear. */
+.copy.logistics{opacity:1}
 .reveal{opacity:0;filter:blur(5px);transform:translateY(12px);animation:reveal-rise 1.2s cubic-bezier(.2,.7,.25,1) both}
 @keyframes reveal-rise{from{opacity:0;filter:blur(8px);transform:translateY(18px) scale(.99)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
 @keyframes constellation-draw{to{stroke-dashoffset:0}}
@@ -100,6 +102,7 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 .word-new{animation-delay:10.25s}.word-moon{animation-delay:11s}.word-social{animation-delay:11.75s}
 .logistics .line-a{animation-delay:12.45s}.logistics .line-b{animation-delay:13.15s}.logistics .line-c{animation-delay:13.85s}
 .invitation-copy{opacity:0;animation:reveal-rise .75s ease 14.65s both}
+.invitation-copy .invitation-line{display:block;margin:.5rem 0}
 .line-g{animation-delay:19.1s;margin-bottom:.55rem}.line-h{margin-top:0}
 .phrase{display:inline-block;position:relative}
 .phrase-presence{animation:phrase-unfold .8s cubic-bezier(.2,.7,.2,1) 15.55s both}
@@ -108,7 +111,7 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 .phrase-self{animation:phrase-unfold .9s cubic-bezier(.2,.7,.2,1) 17.35s both}
 .phrase-cosmic{animation:phrase-track .9s ease 17.95s both}
 .phrase{display:inline-block;position:relative;text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45)}
-@media(max-width:600px){.invitation-copy{opacity:0;animation:reveal-rise .75s ease 14.65s both}.invitation-copy .phrase{animation-duration:.75s}.invitation-copy .mobile-break{display:block}}
+@media(max-width:600px){.invitation-copy{opacity:0;animation:reveal-rise .75s ease 14.65s both}.invitation-copy .invitation-line{margin:.85rem 0;line-height:1.9}.invitation-copy .phrase{animation-duration:.75s}}
 @keyframes phrase-unfold{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-5px);filter:blur(1.5px)}to{opacity:1;clip-path:inset(0);transform:none;filter:blur(0)}}
 @keyframes phrase-track{from{opacity:0;letter-spacing:.12em;filter:blur(2px)}to{opacity:1;letter-spacing:inherit;filter:blur(0)}}
 @keyframes phrase-rise{from{opacity:0;transform:translateY(6px) rotate(-.5deg);filter:blur(1px)}to{opacity:1;transform:none;filter:blur(0)}}
@@ -177,7 +180,9 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 </div>
 <h2 class="word word-moon">MOON</h2>
 <div class="copy invitation-copy">
-<p class="sentence"><span class="phrase phrase-presence">A plea for your presence</span> on this <span class="phrase phrase-inaugural">inaugural</span><br class="mobile-break"> New Moon Social night. You were <span class="phrase phrase-selected">specially selected</span><br class="mobile-break"> for this soirée, so sincerely seeking <span class="phrase phrase-self">your</span><br class="mobile-break"> self, soul, and spirit. It will be a <span class="phrase phrase-cosmic">cosmic circle of</span><br class="mobile-break"> celebration, connection, community, creativity, &amp; convergence.</p>
+<p class="sentence invitation-line"><span class="phrase phrase-presence">A plea for your presence</span> on this <span class="phrase phrase-inaugural">inaugural</span> New Moon Social night.</p>
+<p class="sentence invitation-line">You were <span class="phrase phrase-selected">specially selected</span> for this soirée, so sincerely seeking <span class="phrase phrase-self">your</span> self, soul, and spirit.</p>
+<p class="sentence invitation-line">It will be a <span class="phrase phrase-cosmic">cosmic circle of</span> celebration, connection, community, creativity, &amp; convergence.</p>
 </div>
 <h2 class="word word-social">SOCIAL</h2>
 <p class="copy sentence reveal line-g">If you're still <span class="sparkle-word">interested</span> and maybe a little <span class="sparkle-word">intrigued</span><span class="ellipsis">...</span></p>
