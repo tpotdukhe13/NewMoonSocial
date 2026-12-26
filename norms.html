@@ -25,17 +25,26 @@ h1 span{display:inline}
 .script-accent{display:inline;font-family:"Parisienne",cursive;font-size:1.2em;font-weight:400;line-height:.9;color:inherit;letter-spacing:0;text-shadow:none;white-space:nowrap}
 .opening p{max-width:690px;margin:0 auto;color:#f1f4fc;font-size:clamp(.95rem,2vw,1.12rem);line-height:1.8;letter-spacing:.015em;text-shadow:0 0 16px rgba(190,210,245,.18)}
 .opening p span{display:block}
-.manifesto{position:relative;isolation:isolate;padding:.35rem 0}
-.manifesto-line{opacity:0;transform:translateY(16px);filter:blur(5px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
-.manifesto.in-view .manifesto-line{opacity:1;transform:translateY(0);filter:blur(0)}
-.manifesto.in-view .manifesto-line:nth-child(2){transition-delay:.55s}
-.comet{position:fixed;z-index:8;left:-35vw;top:28vh;width:26vw;height:2px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(210,229,255,.9),#fff);filter:drop-shadow(0 0 5px rgba(190,220,255,.9))}
-.comet::after{content:"";position:absolute;right:0;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(210,229,255,.9)}
-.comet-flight .comet{animation:comet-cross 1.25s cubic-bezier(.2,.65,.35,1) both}
-.comet-flight .comet-two{top:58vh;animation-delay:.32s}
-@keyframes comet-cross{0%{transform:translate3d(0,0,0) rotate(-12deg);opacity:0}12%{opacity:1}85%{opacity:.9}100%{transform:translate3d(170vw,22vh,0) rotate(-12deg);opacity:0}}
+.manifesto{position:relative;isolation:isolate;padding:1.4rem .25rem 1.7rem;min-height:7.5rem}
+.manifesto-line{position:relative;z-index:2;margin:0 auto;color:#f7f3e9;font-family:"Bodoni Moda",Didot,serif;font-size:clamp(1.2rem,3vw,1.75rem);font-weight:500;line-height:1.65;letter-spacing:.025em;text-shadow:0 0 22px rgba(223,231,255,.16)}
+.manifesto-word{display:inline-block;opacity:0;transform:translateY(34px) scale(.82) rotateX(-32deg);filter:blur(9px);transform-origin:50% 100%}
+.manifesto.in-view .manifesto-word{animation:word-arrive 1.15s cubic-bezier(.16,1,.3,1) forwards}
+.manifesto-line:first-child .manifesto-word:nth-child(1){animation-delay:.45s}.manifesto-line:first-child .manifesto-word:nth-child(2){animation-delay:.62s}.manifesto-line:first-child .manifesto-word:nth-child(3){animation-delay:.79s}.manifesto-line:first-child .manifesto-word:nth-child(4){animation-delay:.96s}.manifesto-line:first-child .manifesto-word:nth-child(5){animation-delay:1.13s}.manifesto-line:first-child .manifesto-word:nth-child(6){animation-delay:1.3s}.manifesto-line:first-child .manifesto-word:nth-child(7){animation-delay:1.47s}
+.manifesto-line:nth-child(2) .manifesto-word:nth-child(1){animation-delay:2.15s}.manifesto-line:nth-child(2) .manifesto-word:nth-child(2){animation-delay:2.34s}.manifesto-line:nth-child(2) .manifesto-word:nth-child(3){animation-delay:2.53s}.manifesto-line:nth-child(2) .manifesto-word:nth-child(4){animation-delay:2.72s}.manifesto-line:nth-child(2) .manifesto-word:nth-child(5){animation-delay:2.91s}.manifesto-line:nth-child(2) .manifesto-word:nth-child(6){animation-delay:3.1s}.manifesto-line:nth-child(2) .manifesto-word:nth-child(7){animation-delay:3.29s}
+.manifesto-dash{color:var(--gold);opacity:0}.manifesto.in-view .manifesto-dash{animation:word-arrive 1s 1.62s forwards}
+.manifesto-aura{position:absolute;z-index:1;left:50%;top:50%;width:4rem;height:4rem;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.15);background:radial-gradient(circle,rgba(233,199,125,.3),rgba(117,150,214,.13) 38%,transparent 72%);filter:blur(8px);pointer-events:none}
+.manifesto.in-view .manifesto-aura{animation:aura-bloom 3.8s .35s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes word-arrive{0%{opacity:0;transform:translateY(34px) scale(.82) rotateX(-32deg);filter:blur(9px)}65%{opacity:1;filter:blur(0);transform:translateY(-4px) scale(1.035) rotateX(0)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0)}}
+@keyframes aura-bloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}35%{opacity:1}100%{opacity:.48;transform:translate(-50%,-50%) scale(8)}}
+.comet{position:fixed;z-index:8;left:-42vw;top:24vh;width:38vw;height:2px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(174,204,255,.08) 18%,rgba(216,232,255,.9) 82%,#fff 100%);filter:drop-shadow(0 0 7px rgba(190,220,255,.95))}
+.comet::before{content:"";position:absolute;inset:-7px 0;background:linear-gradient(90deg,transparent,rgba(150,190,255,.16),transparent);filter:blur(5px)}
+.comet::after{content:"";position:absolute;right:0;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px rgba(210,230,255,.95),0 0 32px 12px rgba(147,183,255,.35)}
+.comet-flight .comet{animation:comet-cross 3.25s cubic-bezier(.42,0,.22,1) both}
+.comet-flight .comet-two{top:62vh;animation-delay:1.05s;animation-duration:3.6s}
+.comet-flight .comet-three{top:43vh;animation-delay:1.85s;animation-duration:3.3s}
+@keyframes comet-cross{0%{transform:translate3d(0,0,0) rotate(-15deg);opacity:0}10%{opacity:1}70%{opacity:.92}100%{transform:translate3d(175vw,28vh,0) rotate(-15deg);opacity:0}}
 .section-title{text-decoration:underline;text-decoration-color:rgba(233,199,125,.72);text-decoration-thickness:1px;text-underline-offset:.22em}
-@media(prefers-reduced-motion:reduce){.manifesto-line{opacity:1;transform:none;filter:none}.comet{display:none}}
+@media(prefers-reduced-motion:reduce){.manifesto-word,.manifesto-dash{opacity:1;transform:none;filter:none;animation:none!important}.manifesto-aura,.comet{display:none}}
 .section{margin:0 auto 3.8rem}
 .section-title{margin:0 0 1.7rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(1.55rem,4vw,2.2rem);font-weight:500;letter-spacing:.015em;text-align:center}
 .principles{display:grid;gap:1.35rem;max-width:700px;margin:0 auto}
@@ -54,7 +63,7 @@ h1 span{display:inline}
 footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 .next{display:inline-block;padding:12px 25px;border:1px solid rgba(233,199,125,.72);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.12),rgba(233,199,125,.02) 72%);box-shadow:0 0 18px rgba(233,199,125,.16);font-size:.82rem;letter-spacing:.04em;text-decoration:none;transition:all .3s ease}
 .next:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 28px rgba(233,199,125,.3)}
-@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.rules li{font-size:.9rem;margin-bottom:.85rem}footer{flex-direction:column;align-items:stretch;text-align:center}}
+@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}.manifesto{padding:1rem 0 1.3rem}.manifesto-line{font-size:1.13rem;line-height:1.85}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.rules li{font-size:.9rem;margin-bottom:.85rem}footer{flex-direction:column;align-items:stretch;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -64,7 +73,7 @@ footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 <a class="back" href="index.html">← Back to the invitation</a>
 <header class="opening">
 <h1><span>This is not a dinner party, </span><span>networking event, </span><span>or </span><span>performance.</span></h1>
-<p class="manifesto"><span class="manifesto-line">This is a place to practice matriarchy -</span><span class="manifesto-line">women's voices &amp; experiences are centered here.</span></p><div class="comet comet-one" aria-hidden="true"></div><div class="comet comet-two" aria-hidden="true"></div>
+<div class="manifesto" aria-label="This is a place to practice matriarchy. Women’s voices and experiences are centered here."><p class="manifesto-line"><span class="manifesto-word">This</span> <span class="manifesto-word">is</span> <span class="manifesto-word">a</span> <span class="manifesto-word">place</span> <span class="manifesto-word">to</span> <span class="manifesto-word">practice</span> <span class="manifesto-word">matriarchy</span><span class="manifesto-dash">.</span></p><p class="manifesto-line"><span class="manifesto-word">Women’s</span> <span class="manifesto-word">voices</span> <span class="manifesto-word">&amp;</span> <span class="manifesto-word">experiences</span> <span class="manifesto-word">are</span> <span class="manifesto-word">centered</span> <span class="manifesto-word">here.</span></p><div class="manifesto-aura" aria-hidden="true"></div></div><div class="comet comet-one" aria-hidden="true"></div><div class="comet comet-two" aria-hidden="true"></div><div class="comet comet-three" aria-hidden="true"></div>
 </header>
 <section class="section" aria-labelledby="practice-title">
 <h2 class="section-title" id="practice-title">How We Practice</h2>
@@ -109,7 +118,7 @@ footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
     entries.forEach((entry)=>{
       if(entry.isIntersecting){
         manifesto.classList.add('in-view');
-        document.body.classList.add('comet-flight');
+        window.setTimeout(()=>document.body.classList.add('comet-flight'),180);
         observer.disconnect();
       }
     });
