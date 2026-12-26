@@ -87,7 +87,7 @@ body.skip-animation .word,body.skip-animation .copy{opacity:1;transform:none;ani
 <g><path d="M690 590 L755 570 L820 590 M755 570 L770 645 L800 670 L835 645 M770 645 L735 710 L715 770 M800 670 L845 725 L865 780"/><circle cx="690" cy="590" r="2.5"/><circle cx="755" cy="570" r="2.5"/><circle cx="820" cy="590" r="2.5"/><circle cx="770" cy="645" r="2"/><circle cx="800" cy="670" r="2"/><circle cx="835" cy="645" r="2"/><circle cx="735" cy="710" r="2.5"/><circle cx="715" cy="770" r="2.5"/><circle cx="845" cy="725" r="2.5"/><circle cx="865" cy="780" r="2.5"/><text x="745" y="535">ORION</text></g>
 </svg>
 <div class="intro-vignette"></div>
-<div class="moon-track"><div class="moon" id="moon">
+<div class="moon-track"><div class="moon play" id="moon">
 <svg viewBox="0 0 200 200" role="presentation">
 <defs><radialGradient id="lunarSurface" cx="34%" cy="27%" r="78%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".48" stop-color="#e9e4d9"/><stop offset=".82" stop-color="#c9c5bc"/><stop offset="1" stop-color="#96938e"/></radialGradient><clipPath id="moonClip"><circle cx="100" cy="100" r="76"/></clipPath></defs>
 <circle cx="100" cy="100" r="82" fill="#e7dfcc" opacity=".08"/>
@@ -114,7 +114,7 @@ let seed=20270108;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed
 function drawStars(){const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const count=Math.round(w*h/1050);for(let i=0;i<count;i++){const x=rand()*w,y=rand()*h,r=rand()<.94?rand()*.8+.25:rand()*1.45+.8,a=.32+rand()*.65;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(224,234,255,'+a+')';ctx.shadowBlur=r>1.1?7:0;ctx.shadowColor='#dce8ff';ctx.fill()}ctx.shadowBlur=0;for(let i=0;i<34;i++){const x=rand()*w,y=rand()*h,r=rand()*1.25+.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(255,244,220,'+(.45+rand()*.45)+')';ctx.fill()}}
 drawStars();addEventListener('resize',drawStars);
 const moon=document.getElementById('moon'),label=moon.querySelector('.phase-label'),shadow=moon.querySelector('.shadow');
-const phases=[['Full Moon',0,0],['Waning Gibbous',-18,.13],['Third Quarter',-39,.5],['Waning Crescent',-91,.78],['New Moon',0,1]];
+const phases=[['Full Moon',0,0],['Waning Gibbous',22,.22],['Third Quarter',76,.5],['Waning Crescent',137,.9],['New Moon',0,1]];
 const start=performance.now()+500,duration=10800;
 function tick(now){const t=Math.max(0,Math.min(1,(now-start)/duration));const i=Math.min(4,Math.floor(t*5));label.textContent=phases[i][0];if(t<1)requestAnimationFrame(tick);else label.textContent=''}
 requestAnimationFrame(tick);
