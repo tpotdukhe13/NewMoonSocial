@@ -93,7 +93,6 @@ body.skip-animation .word,body.skip-animation .copy,body.skip-animation .reveal,
 .sparkle-word::after{content:"";position:absolute;left:-45vw;top:50%;width:34vw;height:1px;background:linear-gradient(90deg,transparent,rgba(223,235,255,.95),transparent);filter:drop-shadow(0 0 4px #e7efff);transform:rotate(-14deg);opacity:0;pointer-events:none;animation:shooting-star 1.1s ease-out 17.7s both}
 .sparkle-word:nth-of-type(2)::after{animation-delay:18.15s}
 @keyframes shooting-star{0%{opacity:0;transform:translate(-15vw,-5vh) rotate(-14deg) scaleX(.1)}15%{opacity:1}100%{opacity:0;transform:translate(75vw,4vh) rotate(-14deg) scaleX(1)}}
-.sparkle-word::after{content:"✧";position:absolute;font-size:.8em;top:-.55em;right:-.7em;color:#f4e4bd;opacity:0;animation:twinkle 2.4s ease-in-out 17.85s infinite}
 .sparkle-word::before{content:"✦";position:absolute;font-size:.55em;bottom:-.25em;left:-.65em;color:#dce7ff;opacity:0;animation:twinkle 2.8s ease-in-out 18.2s infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.45) rotate(-20deg)}45%{opacity:.9;transform:scale(1) rotate(15deg)}60%{opacity:.15;transform:scale(.65) rotate(35deg)}}
 .continue{opacity:0;animation:reveal-rise .9s ease 19.2s forwards}
