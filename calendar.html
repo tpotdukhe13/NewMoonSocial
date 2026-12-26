@@ -4,35 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#02040c">
-<meta name="description" content="New Moon and Full Moon dates for 2027, with host-released Full Moon rituals, reflections, and requests.">
+<meta name="description" content="The 2027 New Moon and Full Moon calendar for New Moon Social, including all four primary lunar phases and host-released gatherings and rituals.">
 <title>The Moon Calendar | New Moon Social</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#eef2fa;--silver-dim:#cbd5e6}
 *{box-sizing:border-box}html{min-height:100%;background:var(--night);scroll-behavior:smooth}
 body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--silver);background:radial-gradient(ellipse at 50% 8%,#15213b 0%,#080f20 38%,#02040c 82%);font-family:"DM Sans",sans-serif}
 .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.78}.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 8% 13%,#fff 99%,transparent),radial-gradient(1px 1px at 21% 38%,#dce8ff 99%,transparent),radial-gradient(1.5px 1.5px at 35% 17%,#fff 99%,transparent),radial-gradient(1px 1px at 49% 55%,#e5edff 99%,transparent),radial-gradient(1px 1px at 67% 21%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 83% 44%,#fff 99%,transparent),radial-gradient(1px 1px at 92% 12%,#dce8ff 99%,transparent),radial-gradient(1px 1px at 13% 76%,#fff 99%,transparent),radial-gradient(1px 1px at 76% 82%,#fff 99%,transparent);background-size:390px 330px;opacity:.65}
 main{position:relative;z-index:1;width:min(100% - 36px,900px);margin:0 auto;padding:clamp(2.4rem,7vh,5rem) 0 4rem}
-header{text-align:center;margin:0 auto 2.4rem}h1{margin:0 0 .75rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:400;line-height:1.15}header p{max-width:660px;margin:0 auto;color:var(--silver-dim);font-size:.94rem;line-height:1.8}
-.nav{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin:0 auto 2.5rem}.nav a,.action{display:inline-block;padding:11px 21px;border:1px solid rgba(233,199,125,.65);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.11),rgba(233,199,125,.02) 72%);box-shadow:0 0 16px rgba(233,199,125,.12);font-size:.8rem;letter-spacing:.035em;text-decoration:none;transition:all .3s ease}.nav a:hover,.action:hover:not(:disabled){color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 25px rgba(233,199,125,.25)}
-.key{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin:0 auto 2rem;color:var(--silver-dim);font-size:.78rem;letter-spacing:.06em}.key span{display:flex;align-items:center;gap:.5rem}.moon-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 10px rgba(255,240,194,.6)}.new-dot{background:transparent;border:1px solid #a9badb;box-shadow:0 0 8px rgba(169,186,219,.35)}
-.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.month{padding:1.25rem 1.35rem;border:1px solid rgba(190,207,239,.17);border-radius:12px;background:linear-gradient(145deg,rgba(27,39,65,.52),rgba(4,8,18,.7));box-shadow:0 12px 35px rgba(0,0,0,.14)}
-.month h2{margin:0 0 .9rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1.45rem;font-weight:500}
-.phase-row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid rgba(190,207,239,.1);font-size:.88rem}.phase-label{color:var(--silver-dim)}.phase-date{color:#f7f3e9;text-align:right}
-.fullmoon{margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(233,199,125,.28)}
-.fullmoon h3{margin:0 0 .65rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:1.15rem;font-weight:500}
-.action{font-family:inherit;cursor:pointer}.action:disabled{cursor:default;opacity:.48;border-color:rgba(190,207,239,.3);box-shadow:none;color:#cbd5e6}
-.release-note{margin:.65rem 0 0;color:#aebbd0;font-size:.74rem;line-height:1.6}
-.reveal-content{display:none;margin-top:1rem;padding:1rem;border-left:1px solid rgba(233,199,125,.55);background:rgba(233,199,125,.045);animation:unfurl .9s cubic-bezier(.16,1,.3,1) both}
-.fullmoon.is-open .reveal-content{display:block}
-.reveal-content h4{margin:.1rem 0 .35rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1rem;font-weight:500}
-.reveal-content p{margin:0 0 .9rem;color:var(--silver-dim);font-size:.83rem;line-height:1.7}.reveal-content p:last-child{margin-bottom:0}
-@keyframes unfurl{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-footer{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-top:2.5rem}.footer-link{display:inline-block;padding:11px 21px;border:1px solid rgba(233,199,125,.65);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.11),rgba(233,199,125,.02) 72%);box-shadow:0 0 16px rgba(233,199,125,.12);font-size:.8rem;letter-spacing:.035em;text-decoration:none;transition:all .3s ease}.footer-link:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 25px rgba(233,199,125,.25)}
-@media(max-width:620px){main{padding-top:2rem}.months{grid-template-columns:1fr}.month{padding:1.1rem 1.15rem}.nav a{flex:1 1 100%;text-align:center}.phase-row{font-size:.84rem}}
+header{text-align:center;margin:0 auto 2.2rem}h1{margin:0 0 .75rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:400;line-height:1.15}header p{max-width:690px;margin:0 auto;color:var(--silver-dim);font-size:.94rem;line-height:1.8}
+.phase-key{display:flex;justify-content:center;gap:1.3rem;flex-wrap:wrap;margin:0 auto 2rem;color:var(--silver-dim);font-size:.77rem;letter-spacing:.04em}.phase-key span{display:flex;align-items:center;gap:.45rem}.key-dot{width:8px;height:8px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 9px rgba(255,240,194,.55)}.key-dot.new{background:transparent;border:1px solid #b5c8e8;box-shadow:0 0 8px rgba(181,200,232,.35)}
+.cycles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.cycle{padding:1.25rem 1.35rem;border:1px solid rgba(190,207,239,.17);border-radius:12px;background:linear-gradient(145deg,rgba(27,39,65,.52),rgba(4,8,18,.7));box-shadow:0 12px 35px rgba(0,0,0,.14)}
+.cycle h2{margin:0 0 .8rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1.4rem;font-weight:500}
+.phase-track{display:grid;gap:0}
+.phase{display:flex;justify-content:space-between;gap:.75rem;padding:.48rem 0;border-top:1px solid rgba(190,207,239,.1);font-size:.82rem;line-height:1.5}
+.phase-name{color:var(--silver-dim)}.phase-date{color:#f7f3e9;text-align:right}
+.reveal-unit{margin-top:1rem;padding-top:.85rem;border-top:1px solid rgba(233,199,125,.25)}
+.reveal-unit h3{margin:0 0 .55rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:1.08rem;font-weight:500}
+.release-note{margin:0 0 .7rem;color:#cbd5e6;font-size:.76rem;line-height:1.6}
+.reveal-button{display:inline-block;min-width:104px;padding:9px 20px;border:1px solid rgba(190,207,239,.23);border-radius:999px;color:#aebbd0;background:rgba(190,207,239,.035);font:500 .74rem "DM Sans",sans-serif;letter-spacing:.18em;cursor:default;opacity:.7;transition:all .3s ease}
+.reveal-button:disabled{pointer-events:none}
+.reveal-button.is-ready{border-color:rgba(233,199,125,.75);color:var(--gold-hi);background:rgba(233,199,125,.08);box-shadow:0 0 15px rgba(233,199,125,.13);cursor:pointer;opacity:1}
+.reveal-button.is-ready:hover{box-shadow:0 0 24px rgba(233,199,125,.3);background:rgba(233,199,125,.14)}
+.reveal-content{margin-top:.9rem;padding:1rem;border-left:1px solid rgba(233,199,125,.55);background:rgba(233,199,125,.045);animation:unfurl .8s cubic-bezier(.16,1,.3,1) both}
+.reveal-content[hidden]{display:none}
+.reveal-content h4,.reveal-label{margin:.1rem 0 .35rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1rem;font-weight:500}
+.reveal-content p{margin:0 0 .85rem;color:var(--silver-dim);font-size:.82rem;line-height:1.7}.reveal-content p:last-child{margin-bottom:0}
+@keyframes unfurl{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.page-nav{display:flex;justify-content:center;gap:1rem;margin:2.5rem auto 0}.page-nav a{display:inline-block;min-width:190px;padding:12px 23px;border:1px solid rgba(233,199,125,.7);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.1),rgba(233,199,125,.02) 72%);box-shadow:0 0 16px rgba(233,199,125,.12);font-size:.8rem;text-align:center;text-decoration:none;transition:all .3s ease}.page-nav a:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 25px rgba(233,199,125,.25)}
+@media(max-width:650px){main{padding-top:2rem}.cycles{grid-template-columns:1fr}.cycle{padding:1.1rem 1.15rem}.page-nav{flex-direction:column}.page-nav a{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -41,175 +45,27 @@ footer{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-top:
 <main>
 <header>
 <h1>The Moon Calendar</h1>
-<p>New Moons for beginnings. Full Moons for gathering what has grown, releasing what no longer serves, and making room for what comes next.</p>
+<p>Follow each lunar cycle from New Moon through First Quarter, Full Moon, and Last Quarter. New Moon reveals will share the date of our next gathering. Full Moon reveals will open the ritual, reflection, and request.</p>
 </header>
-<nav class="nav" aria-label="New Moon Social pages">
-<a href="index.html">← Invitation</a><a href="norms.html">How We Gather</a><a href="intake.html">Intake Questionnaire</a>
-</nav>
-<div class="key"><span><i class="moon-dot new-dot"></i> New Moon</span><span><i class="moon-dot"></i> Full Moon</span></div>
-<section class="months" aria-label="2027 lunar dates">
-<article class="month">
-<h2>January</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">January 7</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">January 22</span></div>
-<div class="fullmoon" data-released="false">
+<div class="phase-key"><span><i class="key-dot new"></i> New Moon</span><span><i class="key-dot"></i> Full Moon</span></div>
+<section class="cycles" aria-label="2027 lunar cycles">
+<article class="cycle">
+<h2>New Moon 1</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">January 7, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">January 15, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">January 22, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">January 29, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 1</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
 <h3>Full Moon 1</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>February</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">February 6</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">February 20</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 2</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>March</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">March 8</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">March 22</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 3</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>April</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">April 6</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">April 20</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 4</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>May</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">May 6</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">May 20</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 5</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>June</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">June 4</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">June 18</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 6</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>July</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">July 3</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">July 18</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 7</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>August</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">August 2 & 31</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">August 17</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 8</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>September</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">September 29</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">September 15</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 9</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>October</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">October 29</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">October 15</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 10</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>November</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">November 27</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">November 13</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 11</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
-<div class="reveal-content" hidden>
-<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
-<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
-<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
-</div>
-</div>
-</article><article class="month">
-<h2>December</h2>
-<div class="phase-row"><span class="phase-label">New Moon</span><span class="phase-date">December 27</span></div>
-<div class="phase-row"><span class="phase-label">Full Moon</span><span class="phase-date">December 13</span></div>
-<div class="fullmoon" data-released="false">
-<h3>Full Moon 12</h3>
-<button class="action" type="button" disabled aria-expanded="false">Awaiting host reveal</button>
-<p class="release-note">The ritual, reflection, and request will appear here when the host opens this moon.</p>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
 <div class="reveal-content" hidden>
 <h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
 <h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
@@ -217,26 +73,305 @@ footer{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-top:
 </div>
 </div>
 </article>
+<article class="cycle">
+<h2>New Moon 2</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">February 6, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">February 14, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">February 20, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">February 27, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 2</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 2</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 3</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">March 8, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">March 15, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">March 22, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">March 29, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 3</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 3</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 4</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">April 6, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">April 13, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">April 20, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">April 28, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 4</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 4</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 5</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">May 6, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">May 12, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">May 20, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">May 28, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 5</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 5</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 6</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">June 4, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">June 11, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">June 18, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">June 26, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 6</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 6</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 7</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">July 3, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">July 10, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">July 18, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">July 26, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 7</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 7</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 8</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">August 2, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">August 8, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">August 17, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">August 24, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 8</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 8</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 9</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">August 31, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">September 7, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">September 15, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">September 23, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 9</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 9</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 10</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">September 29, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">October 7, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">October 15, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">October 22, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 10</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 10</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 11</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">October 29, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">November 6, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">November 13, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">November 20, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 11</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 11</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 12</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">November 27, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">December 5, 2027</span></div>
+<div class="phase"><span class="phase-name">Full Moon</span><span class="phase-date">December 13, 2027</span></div>
+<div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">December 20, 2027</span></div>
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 12</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+<div class="reveal-unit fullmoon" data-released="false">
+<h3>Full Moon 12</h3>
+<p class="release-note">A ritual, reflection, and request will be available starting on the first day of the full moon.</p>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden>
+<h4>Ritual</h4><p>[Add this Full Moon’s ritual before releasing it.]</p>
+<h4>Reflect</h4><p>[Add the reflection prompt before releasing it.]</p>
+<h4>Request</h4><p>[Add the circle’s request or invitation before releasing it.]</p>
+</div>
+</div>
+</article>
+<article class="cycle">
+<h2>New Moon 13</h2>
+<div class="phase-track">
+<div class="phase"><span class="phase-name">New Moon</span><span class="phase-date">December 27, 2027</span></div>
+<div class="phase"><span class="phase-name">First Quarter</span><span class="phase-date">January 5, 2028, 2028</span></div>
+
+
+</div>
+<div class="reveal-unit newmoon" data-released="false">
+<h3>New Moon 13</h3>
+<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+</div>
+
+</article>
 </section>
-<footer><a class="footer-link" href="intake.html">← Back to the intake questionnaire</a><a class="footer-link" href="index.html">Return to the invitation</a></footer>
+<nav class="page-nav" aria-label="Page navigation">
+<a href="intake.html">← Previous: Intake Questionnaire</a>
+<a href="reminders.html">Next: Day Of →</a>
+</nav>
 </main>
 <script>
-document.querySelectorAll('.fullmoon').forEach((card)=>{
-  const button=card.querySelector('button');
-  const content=card.querySelector('.reveal-content');
-  const note=card.querySelector('.release-note');
-  const released=card.dataset.released==='true';
-  if(released){
+document.querySelectorAll('.reveal-unit').forEach((unit)=>{
+  const button=unit.querySelector('.reveal-button');
+  const content=unit.querySelector('.reveal-content');
+  if(unit.dataset.released==='true'){
     button.disabled=false;
-    button.textContent='Reveal this Full Moon';
-    note.textContent='The host has opened this Full Moon.';
+    button.classList.add('is-ready');
   }
   button.addEventListener('click',()=>{
     if(button.disabled)return;
-    const open=card.classList.toggle('is-open');
+    const open=content.hidden;
     content.hidden=!open;
     button.setAttribute('aria-expanded',String(open));
-    button.textContent=open?'Close this Full Moon':'Reveal this Full Moon';
+    button.textContent=open?'CLOSE':'REVEAL';
   });
 });
 </script>
