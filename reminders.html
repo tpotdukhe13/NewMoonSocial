@@ -48,9 +48,8 @@ header{text-align:center;margin-bottom:2rem}h1{margin:0 0 .6rem;color:var(--gold
 </main>
 <script>
 (function(){
- const now=new Date();
- const revealAt=new Date(2027,0,8,0,0,0,0);
- const ready=now>=revealAt;
+ const chicagoDate=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const ready=chicagoDate>="2027-01-08";
  document.getElementById("before-day").hidden=ready;
  document.getElementById("day-content").hidden=!ready;
 })();
