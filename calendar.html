@@ -35,7 +35,7 @@ header{text-align:center;margin:0 auto 2.2rem}h1{margin:0 0 .75rem;color:var(--g
 .reveal-content h4,.reveal-label{margin:.1rem 0 .35rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1rem;font-weight:500}
 .reveal-content p{margin:0 0 .85rem;color:var(--silver-dim);font-size:.82rem;line-height:1.7}.reveal-content p:last-child{margin-bottom:0}
 @keyframes unfurl{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-.page-nav{display:flex;justify-content:center;gap:1rem;margin:2.5rem auto 0}.page-nav a{display:inline-block;min-width:190px;padding:12px 23px;border:1px solid rgba(233,199,125,.7);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.1),rgba(233,199,125,.02) 72%);box-shadow:0 0 16px rgba(233,199,125,.12);font-size:.8rem;text-align:center;text-decoration:none;transition:all .3s ease}.page-nav a:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 25px rgba(233,199,125,.25)}
+.page-nav{display:flex;justify-content:center;gap:1rem;margin:2.5rem auto 0}.page-nav.top{margin:0 auto 2.5rem}.page-nav.bottom{margin:2.5rem auto 0}.page-nav a{display:inline-block;min-width:190px;padding:12px 23px;border:1px solid rgba(233,199,125,.7);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.1),rgba(233,199,125,.02) 72%);box-shadow:0 0 16px rgba(233,199,125,.12);font-size:.8rem;text-align:center;text-decoration:none;transition:all .3s ease}.page-nav a:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 25px rgba(233,199,125,.25)}
 @media(max-width:650px){main{padding-top:2rem}.cycles{grid-template-columns:1fr}.cycle{padding:1.1rem 1.15rem}.page-nav{flex-direction:column}.page-nav a{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -363,8 +363,10 @@ header{text-align:center;margin:0 auto 2.2rem}h1{margin:0 0 .75rem;color:var(--g
 </article>
 </section>
 <!-- The calendar uses ordinal New Moon Social and Full Moon labels. -->
-<nav class="page-nav" aria-label="Page navigation">
+<nav class="page-nav top" aria-label="Previous page">
 <a href="intake.html">← Previous: Intake Questionnaire</a>
+</nav>
+<nav class="page-nav bottom" aria-label="Next page">
 <a href="reminders.html">Refreshers &amp; a Roadmap →</a>
 </nav>
 </main>
