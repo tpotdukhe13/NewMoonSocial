@@ -26,7 +26,7 @@ h1 span{display:inline}
 .opening p{max-width:690px;margin:0 auto;color:#f1f4fc;font-size:clamp(.95rem,2vw,1.12rem);line-height:1.8;letter-spacing:.015em;text-shadow:0 0 16px rgba(190,210,245,.18)}
 .opening p span{display:block}
 .manifesto{position:relative;isolation:isolate;padding:.85rem .25rem 1rem;min-height:5.5rem}
-.manifesto-line{position:relative;z-index:2;width:100%;max-width:none;margin:0 auto;color:#fff0c2;font-family:"Playwrite ID",cursive;font-size:clamp(1.45rem,4vw,2.15rem);font-weight:400;line-height:1.3;letter-spacing:normal;white-space:normal;text-align:center;text-shadow:0 0 22px rgba(223,231,255,.16)}
+.manifesto-line{position:relative;z-index:2;width:100%;max-width:none;margin:0 auto;color:#fff0c2;font-family:"Playwrite ID",cursive;font-size:calc(clamp(1.45rem,4vw,2.15rem) + 1pt);font-weight:400;line-height:1.3;letter-spacing:normal;white-space:normal;text-align:center;text-shadow:0 0 22px rgba(223,231,255,.16)}
 .manifesto-aura{position:absolute;z-index:1;left:50%;top:50%;width:4rem;height:4rem;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.15);background:radial-gradient(circle,rgba(233,199,125,.3),rgba(117,150,214,.13) 38%,transparent 72%);filter:blur(8px);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.manifesto-aura,.comet{display:none}}
 .comet{position:fixed;z-index:8;left:-42vw;top:24vh;width:38vw;height:2px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(174,204,255,.08) 18%,rgba(216,232,255,.9) 82%,#fff 100%);filter:drop-shadow(0 0 7px rgba(190,220,255,.95))}
@@ -56,7 +56,7 @@ h1 span{display:inline}
 footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 .next{display:inline-block;padding:12px 25px;border:1px solid rgba(233,199,125,.72);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.12),rgba(233,199,125,.02) 72%);box-shadow:0 0 18px rgba(233,199,125,.16);font-size:.82rem;letter-spacing:.04em;text-decoration:none;transition:all .3s ease}
 .next:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 28px rgba(233,199,125,.3)}
-@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}h1{font-size:clamp(2.35rem,9vw,3.15rem);line-height:1.12;letter-spacing:.025em}.manifesto{padding:1rem 0 1.3rem}.manifesto-line{font-size:clamp(1.25rem,5vw,1.8rem);line-height:1.45;white-space:normal}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.principle h3{font-size:1.25rem}.rules li{font-size:.9rem;margin-bottom:.85rem}footer{flex-direction:column;align-items:stretch;text-align:center}}
+@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}h1{font-size:clamp(2.35rem,9vw,3.15rem);line-height:1.12;letter-spacing:.025em}.manifesto{padding:1rem 0 1.3rem}.manifesto-line{font-size:calc(clamp(1.25rem,5vw,1.8rem) + 1pt);line-height:1.45;white-space:normal}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.principle h3{font-size:1.25rem}.rules li{font-size:.9rem;margin-bottom:.85rem}footer{flex-direction:column;align-items:stretch;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -97,7 +97,7 @@ footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 <section class="cost" aria-labelledby="cost-title">
 <h2 id="cost-title">Cost of Entry</h2>
 <p class="amount">$5 per person</p>
-<p>Please Venmo or Zelle me; any questions, text me.</p>
+<p>Please Venmo or Zelle me; any questions, <span class="script-accent">text me</span>.</p>
 </section>
 <footer>
 <a class="next" href="intake.html">Continue to the intake questionnaire →</a>
@@ -119,6 +119,6 @@ footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
   observer.observe(manifesto);
 })();
 </script>
-<!-- Publish refresh: Rubik Moonrocks title 2026-12-27 -->
+<!-- Publish refresh: manifesto +1pt and cursive text me 2026-12-27 -->
 </body>
 </html>
