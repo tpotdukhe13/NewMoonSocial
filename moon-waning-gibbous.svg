@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+ <radialGradient id="lit" cx="32%" cy="28%" r="78%"><stop offset="0" stop-color="#fff9e8"/><stop offset=".48" stop-color="#d9d8d0"/><stop offset=".82" stop-color="#a9abb0"/><stop offset="1" stop-color="#666d78"/></radialGradient>
+ <radialGradient id="dark" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#343a48"/><stop offset=".7" stop-color="#111725"/><stop offset="1" stop-color="#070b14"/></radialGradient>
+ <clipPath id="disc"><circle cx="300" cy="300" r="230"/></clipPath>
+ <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<circle cx="300" cy="300" r="250" fill="#d5e0f5" opacity=".09" filter="url(#blur)"/>
+<g clip-path="url(#disc)">
+ <circle cx="300" cy="300" r="230" fill="url(#dark)"/>
+ <path d="M300 70 A230 230 0 1 0 300 530 C385 493 420 410 420 300 C420 190 385 107 300 70Z" fill="url(#lit)"/>
+ <g fill="#626a75" opacity=".22">
+  <circle cx="177" cy="194" r="33"/><circle cx="242" cy="350" r="25"/><circle cx="123" cy="330" r="17"/><circle cx="278" cy="160" r="14"/><circle cx="190" cy="435" r="27"/><circle cx="323" cy="390" r="13"/><circle cx="91" cy="250" r="11"/><circle cx="265" cy="265" r="20"/>
+ </g>
+ <g fill="none" stroke="#f8f5e9" stroke-opacity=".24" stroke-width="4">
+  <circle cx="177" cy="194" r="33"/><circle cx="242" cy="350" r="25"/><circle cx="123" cy="330" r="17"/><circle cx="278" cy="160" r="14"/><circle cx="190" cy="435" r="27"/><circle cx="323" cy="390" r="13"/><circle cx="91" cy="250" r="11"/><circle cx="265" cy="265" r="20"/>
+ </g>
+</g>
+<circle cx="300" cy="300" r="230" fill="none" stroke="#f1ead8" stroke-opacity=".26" stroke-width="2"/>
+</svg>
