@@ -105,22 +105,22 @@ body.skip-animation .invitation-copy .invitation-line{opacity:1;filter:none;tran
 @keyframes starfield-glimmer{from{opacity:.72;filter:brightness(1.8)}to{opacity:1;filter:brightness(2.7)}}
 /* Staged reveals, followed by phrase-level accents. */
 .word-new{animation-delay:10.25s}.word-moon{animation-delay:11s}.word-social{animation-delay:11.75s}
-.logistics .line-a{animation-delay:12.45s}.logistics .line-b{animation-delay:13.15s}.logistics .line-c{animation-delay:13.85s}
+.logistics .line-a{animation-delay:15.3s}.logistics .line-b{animation-delay:16s}.logistics .line-c{animation-delay:16.7s}
 .invitation-copy{opacity:1;animation:none}
 .invitation-copy .invitation-line{display:block;margin:.5rem 0;opacity:0;animation:reveal-rise 1s cubic-bezier(.2,.7,.25,1) both}
-.invitation-copy .invitation-line:nth-child(1){animation-delay:14.65s}
-.invitation-copy .invitation-line:nth-child(2){animation-delay:16.15s}
-.invitation-copy .invitation-line:nth-child(3){animation-delay:17.65s}
+.invitation-copy .invitation-line:nth-child(1){animation-delay:17.5s}
+.invitation-copy .invitation-line:nth-child(2){animation-delay:19s}
+.invitation-copy .invitation-line:nth-child(3){animation-delay:20.5s}
 .phrase{display:inline-block;position:relative;text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45)}
-.phrase-presence{animation:phrase-gold 1.25s ease 15.65s both}
-.phrase-inaugural{animation:inaugural-emphasis .9s cubic-bezier(.2,.7,.2,1) 15.8s both}
-.phrase-selected{animation:phrase-gold 1.25s ease 17.15s both}
-.phrase-self{animation:phrase-gold 1.35s ease 17.45s both}
-.phrase-cosmic{animation:phrase-gold 1.25s ease 19s both}
+.phrase-presence{animation:phrase-gold 1.25s ease 18.5s both}
+.phrase-inaugural{animation:inaugural-emphasis .9s cubic-bezier(.2,.7,.2,1) 18.65s both}
+.phrase-selected{animation:phrase-gold 1.25s ease 20s both}
+.phrase-self{animation:phrase-gold 1.35s ease 20.3s both}
+.phrase-cosmic{animation:phrase-gold 1.25s ease 21.85s both}
 @keyframes phrase-gold{0%{text-shadow:0 0 5px rgba(223,235,255,.5);filter:brightness(1)}45%{text-shadow:0 0 10px rgba(255,239,190,.95),0 0 25px rgba(233,199,125,.9),0 0 42px rgba(233,199,125,.4);filter:brightness(1.35)}100%{text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45);filter:brightness(1)}}
 @keyframes inaugural-emphasis{0%{transform:scale(1);text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45)}45%{transform:scale(1.09);text-shadow:0 0 12px rgba(255,255,255,.95),0 0 30px rgba(181,207,250,.9)}100%{transform:scale(1);text-shadow:0 0 8px rgba(223,235,255,.65),0 0 18px rgba(181,207,250,.45)}}
-.line-g{animation-delay:19.1s;margin-bottom:.55rem}
-.line-h{animation-delay:21.35s;margin-top:0}
+.line-g{animation-delay:21.95s;margin-bottom:.55rem}
+.line-h{animation-delay:24.2s;margin-top:0}
 .continue{opacity:1;animation:none}
 @media(max-width:600px){
 .invitation-copy{opacity:1;animation:none}
@@ -138,22 +138,22 @@ body.skip-animation .invitation-copy .invitation-line{opacity:1;filter:none;tran
 .line-g .ellipsis{opacity:1!important;visibility:visible!important}
 .shooting-stars{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
 .page-shooting-star{position:absolute;left:-55vw;width:min(58vw,760px);height:2px;border-radius:50%;background:linear-gradient(90deg,transparent 0%,rgba(218,231,255,.08) 18%,rgba(231,240,255,.98) 72%,rgba(255,248,226,.9) 88%,transparent 100%);filter:drop-shadow(0 0 5px rgba(215,230,255,.95)) drop-shadow(0 0 13px rgba(190,212,255,.65));opacity:0;transform:rotate(-34deg);transform-origin:left center}
-.page-shooting-star.star-one{top:88%;animation:page-shooting-arc 2.1s cubic-bezier(.2,.55,.35,1) 20.45s both}
-.page-shooting-star.star-two{top:96%;width:min(48vw,640px);height:1.5px;animation:page-shooting-arc 2s cubic-bezier(.2,.55,.35,1) 21.05s both}
+.page-shooting-star.star-one{top:88%;animation:page-shooting-arc 2.1s cubic-bezier(.2,.55,.35,1) 23.3s both}
+.page-shooting-star.star-two{top:96%;width:min(48vw,640px);height:1.5px;animation:page-shooting-arc 2s cubic-bezier(.2,.55,.35,1) 23.9s both}
 @keyframes page-shooting-arc{0%{opacity:0;transform:translate(0,0) rotate(-34deg) scaleX(.12)}12%{opacity:1}78%{opacity:.9}100%{opacity:0;transform:translate(178vw,-92vh) rotate(-34deg) scaleX(1)}}
-.sparkle-word::before{content:"✦";position:absolute;font-size:.55em;bottom:-.25em;left:-.65em;color:#e6edff;opacity:0;animation:twinkle 2.6s ease-in-out 20.5s 2}
+.sparkle-word::before{content:"✦";position:absolute;font-size:.55em;bottom:-.25em;left:-.65em;color:#e6edff;opacity:0;animation:twinkle 2.6s ease-in-out 23.35s 2}
 @keyframes shooting-star{0%{opacity:0;transform:translate(-15vw,-5vh) rotate(-14deg) scaleX(.1)}15%{opacity:1}100%{opacity:0;transform:translate(75vw,4vh) rotate(-14deg) scaleX(1)}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.45) rotate(-20deg)}45%{opacity:.95;transform:scale(1) rotate(15deg)}60%{opacity:.15;transform:scale(.65) rotate(35deg)}}
 @keyframes phrase-unfold{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-5px);filter:blur(1.5px)}to{opacity:1;clip-path:inset(0);transform:none;filter:blur(0)}}
 @keyframes phrase-track{from{opacity:0;letter-spacing:.12em;filter:blur(2px)}to{opacity:1;letter-spacing:inherit;filter:blur(0)}}
 @keyframes phrase-rise{from{opacity:0;transform:translateY(6px) rotate(-.5deg);filter:blur(1px)}to{opacity:1;transform:none;filter:blur(0)}}
 .sparkle-word{display:inline-block;position:relative}.ellipsis{display:inline-block;white-space:nowrap;letter-spacing:.08em}
-.sparkle-word::after{content:"";position:absolute;left:-45vw;top:50%;width:34vw;height:1px;background:linear-gradient(90deg,transparent,rgba(223,235,255,.95),transparent);filter:drop-shadow(0 0 4px #e7efff);transform:rotate(-14deg);opacity:0;pointer-events:none;animation:shooting-star 1.1s ease-out 17.7s both}
-.sparkle-word:nth-of-type(2)::after{animation-delay:18.15s}
+.sparkle-word::after{content:"";position:absolute;left:-45vw;top:50%;width:34vw;height:1px;background:linear-gradient(90deg,transparent,rgba(223,235,255,.95),transparent);filter:drop-shadow(0 0 4px #e7efff);transform:rotate(-14deg);opacity:0;pointer-events:none;animation:shooting-star 1.1s ease-out 20.55s both}
+.sparkle-word:nth-of-type(2)::after{animation-delay:21s}
 @keyframes shooting-star{0%{opacity:0;transform:translate(-15vw,-5vh) rotate(-14deg) scaleX(.1)}15%{opacity:1}100%{opacity:0;transform:translate(75vw,4vh) rotate(-14deg) scaleX(1)}}
-.sparkle-word::before{content:"✦";position:absolute;font-size:.55em;bottom:-.25em;left:-.65em;color:#dce7ff;opacity:0;animation:twinkle 2.8s ease-in-out 18.2s infinite}
+.sparkle-word::before{content:"✦";position:absolute;font-size:.55em;bottom:-.25em;left:-.65em;color:#dce7ff;opacity:0;animation:twinkle 2.8s ease-in-out 21.05s infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.45) rotate(-20deg)}45%{opacity:.9;transform:scale(1) rotate(15deg)}60%{opacity:.15;transform:scale(.65) rotate(35deg)}}
-.continue{opacity:0;animation:reveal-rise .9s ease 20.1s both}
+.continue{opacity:0;animation:reveal-rise .9s ease 22.95s both}
 
 /* The New Moon arrives as a screen-filling eclipse */
 .new-moon-arrival{position:fixed;z-index:4;left:91%;top:9%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#01030a 0 70%,#050914 76%,#111b2b 81%,rgba(222,231,247,.28) 82%,rgba(233,199,125,.14) 83%,transparent 86%);box-shadow:0 0 70px 28px rgba(3,7,17,.95),0 0 110px 42px rgba(174,195,228,.1);animation:eclipse-arrival 3.2s cubic-bezier(.2,.7,.15,1) 8.3s forwards}
