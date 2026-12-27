@@ -45,7 +45,7 @@ header{text-align:center;margin:0 auto 2.2rem}h1{margin:0 0 .75rem;color:var(--g
 <main>
 <header>
 <h1>The Moon Calendar</h1>
-<p>Follow each lunar cycle from New Moon through First Quarter, Full Moon, and Last Quarter. New Moon reveals will share the date of our next gathering. Full Moon reveals will open the ritual, reflection, and request.</p>
+<p>Note each lunar cycle phase - from New Moon to First Quarter to Full Moon to Last Quarter, and again. Each New Moon Social date will be revealed with the passing cycles and each Full Moon will reveal a ritual, reflection, and request that you are welcomed to participate.</p>
 </header>
 <div class="phase-key"><span><i class="key-dot new" aria-hidden="true"></i> New Moon</span><span><i class="key-dot" aria-hidden="true"></i> Full Moon</span></div>
 <section class="cycles" aria-label="2027 lunar cycles">
@@ -57,10 +57,10 @@ header{text-align:center;margin:0 auto 2.2rem}h1{margin:0 0 .75rem;color:var(--g
 <div class="phase"><span class="phase-name"><i class="phase-icon" aria-hidden="true"></i>Full Moon</span><span class="phase-date">January 22, 2027</span></div>
 <div class="phase"><span class="phase-name">Last Quarter</span><span class="phase-date">January 29, 2027</span></div>
 </div>
-<div class="reveal-unit newmoon" data-released="false">
+<div class="reveal-unit newmoon" data-released="true">
 <h3>First New Moon Social (Inaugural)</h3>
-<button class="reveal-button" type="button" disabled aria-expanded="false">REVEAL DATE</button>
-<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>[Add the date of this New Moon Social before releasing it.]</p></div>
+<button class="reveal-button" type="button" aria-expanded="false">REVEAL DATE</button>
+<div class="reveal-content" hidden><p class="reveal-label">New Moon Social</p><p>Friday, January 8, 2027</p></div>
 </div>
 <div class="reveal-unit fullmoon" data-released="false">
 <h3>First Full Moon</h3>
@@ -366,9 +366,7 @@ header{text-align:center;margin:0 auto 2.2rem}h1{margin:0 0 .75rem;color:var(--g
 <nav class="page-nav top" aria-label="Previous page">
 <a href="intake.html">← Previous: Intake Questionnaire</a>
 </nav>
-<nav class="page-nav bottom" aria-label="Next page">
-<a href="reminders.html">Refreshers &amp; a Roadmap →</a>
-</nav>
+
 </main>
 <script>
 document.querySelectorAll('.reveal-unit').forEach((unit)=>{
