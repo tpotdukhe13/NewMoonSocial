@@ -8,7 +8,7 @@
 <title>How We Gather | New Moon Social</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#02040c;--gold:#e9c77d;--gold-hi:#fff0c2;--silver:#eef2fa;--silver-dim:#cbd5e6}
 *{box-sizing:border-box}html{min-height:100%;background:var(--night);scroll-behavior:smooth}
@@ -20,13 +20,13 @@ main{position:relative;z-index:1;width:min(100% - 40px,820px);margin:0 auto;padd
 .back{display:inline-block;margin-bottom:3rem;color:var(--silver-dim);font-size:.72rem;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;transition:color .25s ease}
 .back:hover{color:var(--gold-hi)}
 .opening{text-align:center;margin:0 auto clamp(3.2rem,8vh,5.5rem);max-width:100%}
-h1{margin:0 auto 1.65rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:clamp(2.35rem,5.6vw,3.8rem);font-weight:500;line-height:1.22;letter-spacing:.005em;text-shadow:0 0 25px rgba(233,199,125,.2)}
+h1{margin:0 auto 1.65rem;color:var(--gold-hi);font-family:"DM Sans",sans-serif;font-size:clamp(2.05rem,5.1vw,3.25rem);font-weight:400;line-height:1.28;letter-spacing:.015em;text-shadow:0 0 25px rgba(233,199,125,.2)}
 h1 span{display:inline}
-.script-accent{display:inline;font-family:"Bodoni Moda",Didot,serif;font-size:1.04em;font-weight:600;line-height:1.2;color:#fff0c2;letter-spacing:0;text-shadow:0 0 10px rgba(233,199,125,.12);white-space:nowrap}
+.script-accent{display:inline;font-family:"Caveat",cursive;font-size:1.38em;font-weight:600;line-height:1;color:#fff0c2;letter-spacing:.005em;text-shadow:0 0 10px rgba(233,199,125,.12);white-space:nowrap}
 .opening p{max-width:690px;margin:0 auto;color:#f1f4fc;font-size:clamp(.95rem,2vw,1.12rem);line-height:1.8;letter-spacing:.015em;text-shadow:0 0 16px rgba(190,210,245,.18)}
 .opening p span{display:block}
 .manifesto{position:relative;isolation:isolate;padding:.85rem .25rem 1rem;min-height:5.5rem}
- .manifesto-line{position:relative;z-index:2;width:100%;max-width:none;margin:0 auto;color:#f7f3e9;font-family:"Bodoni Moda",Didot,serif;font-size:clamp(1.25rem,4.8vw,2.05rem);font-weight:500;line-height:1.34;letter-spacing:.015em;white-space:nowrap;text-align:center;text-shadow:0 0 22px rgba(223,231,255,.16)}
+ .manifesto-line{position:relative;z-index:2;width:100%;max-width:none;margin:0 auto;color:#fff0c2;font-family:"Caveat",cursive;font-size:clamp(2rem,5.6vw,3rem);font-weight:600;line-height:1.12;letter-spacing:.005em;white-space:normal;text-align:center;text-shadow:0 0 22px rgba(223,231,255,.16)}
 .manifesto-word{display:inline-block;opacity:0;transform:translateY(34px) scale(.82) rotateX(-32deg);filter:blur(9px);transform-origin:50% 100%}
  .manifesto-line.manifesto-plain{letter-spacing:normal;white-space:normal}
 .manifesto.in-view .manifesto-word,.manifesto.in-view .manifesto-dash{animation:word-arrive .65s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.85s + var(--word-order, 0) * .04s)}
@@ -50,20 +50,20 @@ h1 span{display:inline}
 .principles{display:grid;gap:1.35rem;max-width:700px;margin:0 auto}
 .principle{padding:0 0 1.15rem;border-bottom:1px solid rgba(190,207,239,.15);text-align:center}
 .principle:last-child{border-bottom:0}
-.principle h3{margin:0 0 .25rem;color:#f8e7bd;font-size:.94rem;font-weight:600;letter-spacing:.025em}
+.principle h3{margin:0 0 .35rem;color:#f8e7bd;font-family:"Bodoni Moda",Didot,serif;font-size:1.12rem;font-weight:600;letter-spacing:.015em}
 .principle h3::after{content:":"}
 .principle p{margin:0;color:var(--silver-dim);font-size:.84rem;line-height:1.75;font-weight:400}
 .rules{max-width:690px;margin:0 auto;padding:0;list-style:none}
 .rules li{position:relative;margin:0 0 1rem;padding-left:1.4rem;color:var(--silver-dim);font-size:.93rem;line-height:1.8}
 .rules li::before{content:"✦";position:absolute;left:0;top:.05rem;color:var(--gold);font-size:.72rem}
 .cost{text-align:center;margin:0 auto 3.5rem;padding:1.8rem 1rem 2rem;border-top:1px solid rgba(233,199,125,.25);border-bottom:1px solid rgba(233,199,125,.25)}
-.cost h2{margin:0 0 .6rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1.7rem;font-weight:500}
+.cost h2{margin:0 0 .6rem;color:var(--gold);font-family:"Bodoni Moda",Didot,serif;font-size:1.7rem;font-weight:500;text-decoration:underline;text-decoration-color:rgba(233,199,125,.78);text-decoration-thickness:1px;text-underline-offset:.22em}
 .amount{margin:0 0 .55rem;color:var(--gold-hi);font-family:"Bodoni Moda",Didot,serif;font-size:2.2rem}
 .cost p:last-child{margin:0;color:var(--silver-dim);font-size:.9rem;line-height:1.7}
 footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 .next{display:inline-block;padding:12px 25px;border:1px solid rgba(233,199,125,.72);border-radius:999px;color:var(--silver);background:radial-gradient(ellipse at center,rgba(233,199,125,.12),rgba(233,199,125,.02) 72%);box-shadow:0 0 18px rgba(233,199,125,.16);font-size:.82rem;letter-spacing:.04em;text-decoration:none;transition:all .3s ease}
 .next:hover{color:var(--gold-hi);border-color:var(--gold-hi);box-shadow:0 0 28px rgba(233,199,125,.3)}
-@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}h1{font-size:clamp(2rem,8vw,2.8rem);line-height:1.25}.manifesto{padding:1rem 0 1.3rem}.manifesto-line{font-size:1.3rem;line-height:1.42;white-space:normal}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.rules li{font-size:.9rem;margin-bottom:.85rem}footer{flex-direction:column;align-items:stretch;text-align:center}}
+@media(max-width:600px){main{width:min(100% - 36px,820px);padding-top:2.4rem}.back{margin-bottom:2.5rem}.opening{margin-bottom:3.2rem}h1{font-size:clamp(1.8rem,7vw,2.45rem);line-height:1.3}.manifesto{padding:1rem 0 1.3rem}.manifesto-line{font-size:2rem;line-height:1.15;white-space:normal}.section{margin-bottom:3.1rem}.principle{padding-bottom:1rem}.principle h3{font-size:1.08rem}.rules li{font-size:.9rem;margin-bottom:.85rem}footer{flex-direction:column;align-items:stretch;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -74,10 +74,10 @@ footer{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
 <header class="opening">
 <h1><span>This is not a dinner party, </span><span>networking event, </span><span>or </span><span>performance.</span></h1>
 <div class="manifesto" aria-label="This is a place to practice matriarchy - women’s voices and experiences are centered here.">
-<p class="manifesto-line manifesto-plain">This is a place</p>
-<p class="manifesto-line manifesto-plain">to practice matriarchy -</p>
-<p class="manifesto-line manifesto-plain">women’s voices &amp; experiences</p>
-<p class="manifesto-line manifesto-plain">are centered here.</p>
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:0">This</span> <span class="manifesto-word" style="--word-order:1">is</span> <span class="manifesto-word" style="--word-order:2">a</span> <span class="manifesto-word" style="--word-order:3">place</span></p>
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:4">to</span> <span class="manifesto-word" style="--word-order:5">practice</span> <span class="manifesto-word" style="--word-order:6">matriarchy</span><span class="manifesto-dash"> -</span></p>
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:7">women’s</span> <span class="manifesto-word" style="--word-order:8">voices</span> <span class="manifesto-word" style="--word-order:9">&amp;</span> <span class="manifesto-word" style="--word-order:10">experiences</span></p>
+<p class="manifesto-line"><span class="manifesto-word" style="--word-order:11">are</span> <span class="manifesto-word" style="--word-order:12">centered</span> <span class="manifesto-word" style="--word-order:13">here.</span></p>
 <div class="manifesto-aura" aria-hidden="true"></div></div><div class="comet comet-one" aria-hidden="true"></div><div class="comet comet-two" aria-hidden="true"></div><div class="comet comet-three" aria-hidden="true"></div>
 </header>
 <section class="section" aria-labelledby="practice-title">
