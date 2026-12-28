@@ -56,8 +56,8 @@ main{position:relative;z-index:1;min-height:100svh;display:flex;align-items:cent
 .word-moon{animation-delay:12.4s}
 .word-social{animation-delay:14.8s}
 @keyframes word-in{0%{opacity:0;transform:translateY(18px) scale(.985);filter:blur(3px);letter-spacing:.015em}70%{opacity:1;filter:blur(0);letter-spacing:-.015em}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);letter-spacing:-.035em}}
-.word-letter{display:inline-block;position:relative;animation:letter-twinkle .62s ease-in-out calc(13.45s + var(--letter-index)*.09s) both}
-.word-letter::after{content:"✦";position:absolute;top:-.18em;right:-.16em;color:#fff8df;font-family:serif;font-size:.24em;line-height:1;text-shadow:0 0 5px #fff,0 0 12px #f4d58d;opacity:0;transform:scale(.25) rotate(-25deg);pointer-events:none;animation:letter-spark .48s ease-out calc(13.45s + var(--letter-index)*.09s) both}
+.word-letter{display:inline-block;position:relative;animation:letter-twinkle .62s ease-in-out calc(var(--twinkle-start) + var(--letter-index)*.09s) both}
+.word-letter::after{content:"✦";position:absolute;top:-.18em;right:-.16em;color:#fff8df;font-family:serif;font-size:.24em;line-height:1;text-shadow:0 0 5px #fff,0 0 12px #f4d58d;opacity:0;transform:scale(.25) rotate(-25deg);pointer-events:none;animation:letter-spark .48s ease-out calc(var(--twinkle-start) + var(--letter-index)*.09s) both}
 @keyframes letter-twinkle{0%,100%{filter:brightness(1);text-shadow:inherit;transform:scale(1)}38%{filter:brightness(1.85);text-shadow:0 0 4px #fff8df,0 0 14px #ffe8a8,0 0 30px rgba(233,199,125,.95);transform:scale(1.09)}70%{filter:brightness(1.2);text-shadow:0 0 10px rgba(255,240,194,.7);transform:scale(1)}}
 @keyframes letter-spark{0%,100%{opacity:0;transform:scale(.25) rotate(-25deg)}35%{opacity:1;transform:scale(1.15) rotate(10deg)}75%{opacity:0;transform:scale(.5) rotate(35deg)}}
 .copy{max-width:880px;margin:1.2rem auto 2.2rem;color:#f7f9ff;font-family:"Hits","DM Sans",sans-serif;font-size:clamp(.78rem,1.3vw,.96rem);font-weight:500;line-height:1.8;letter-spacing:.035em;text-shadow:0 0 2px rgba(255,255,255,.9),0 0 9px rgba(213,228,255,.72),0 0 20px rgba(177,202,245,.52);-webkit-text-stroke:.18px rgba(255,255,255,.28);opacity:0;animation:copy-in 1.45s ease forwards}
@@ -104,7 +104,7 @@ body.skip-animation .invitation-copy .invitation-line{opacity:1;filter:none;tran
 @keyframes constellation-star{from{opacity:.9;transform:scale(1)}to{opacity:.9;transform:scale(1)}}
 @keyframes starfield-glimmer{from{opacity:.72;filter:brightness(1.8)}to{opacity:1;filter:brightness(2.7)}}
 /* Staged reveals, followed by phrase-level accents. */
-.word-new{animation-delay:10.25s}.word-moon{animation-delay:11s}.word-social{animation-delay:11.75s}
+.word-new{animation-delay:10.25s;--twinkle-start:11.75s}.word-moon{animation-delay:11s;--twinkle-start:12.5s}.word-social{animation-delay:11.75s;--twinkle-start:13.25s}
 .logistics .line-a{animation-delay:15.3s}.logistics .line-b{animation-delay:16s}.logistics .line-c{animation-delay:16.7s}
 .invitation-copy{opacity:1;animation:none}
 .invitation-copy .invitation-line{display:block;margin:.5rem 0;opacity:0;animation:reveal-rise 1s cubic-bezier(.2,.7,.25,1) both}
@@ -211,13 +211,13 @@ body.skip-animation .invitation-copy .invitation-line{opacity:1;filter:none;tran
 <p class="sentence reveal line-b">2–3 hours | <span class="detail-offering">light bites &amp; libations</span> | RSVP by 1/2 |</p>
 <p class="sentence reveal line-c">dress: whimsical, witchy, wild<br><span class="detail-socks">(pls wear socks tho ty)</span></p>
 </div>
-<h2 class="word word-moon" aria-label="MOON"><span class="word-letter" aria-hidden="true" style="--letter-index:3">M</span><span class="word-letter" aria-hidden="true" style="--letter-index:4">O</span><span class="word-letter" aria-hidden="true" style="--letter-index:5">O</span><span class="word-letter" aria-hidden="true" style="--letter-index:6">N</span></h2>
+<h2 class="word word-moon" aria-label="MOON"><span class="word-letter" aria-hidden="true" style="--letter-index:0">M</span><span class="word-letter" aria-hidden="true" style="--letter-index:1">O</span><span class="word-letter" aria-hidden="true" style="--letter-index:2">O</span><span class="word-letter" aria-hidden="true" style="--letter-index:3">N</span></h2>
 <div class="copy invitation-copy">
 <p class="sentence invitation-line"><span class="phrase phrase-presence">A plea for your presence</span> on this<br><span class="phrase phrase-inaugural">inaugural</span> New Moon Social night.</p>
 <p class="sentence invitation-line">You were <span class="phrase phrase-selected">specially selected</span> for this soirée, sincerely seeking <span class="phrase phrase-self">your self, soul, and spirit</span>.</p>
 <p class="sentence invitation-line">It will be a <span class="phrase phrase-cosmic">cosmic circle</span> of celebration,<br>connection, community, creativity, &amp; convergence.</p>
 </div>
-<h2 class="word word-social" aria-label="SOCIAL"><span class="word-letter" aria-hidden="true" style="--letter-index:7">S</span><span class="word-letter" aria-hidden="true" style="--letter-index:8">O</span><span class="word-letter" aria-hidden="true" style="--letter-index:9">C</span><span class="word-letter" aria-hidden="true" style="--letter-index:10">I</span><span class="word-letter" aria-hidden="true" style="--letter-index:11">A</span><span class="word-letter" aria-hidden="true" style="--letter-index:12">L</span></h2>
+<h2 class="word word-social" aria-label="SOCIAL"><span class="word-letter" aria-hidden="true" style="--letter-index:0">S</span><span class="word-letter" aria-hidden="true" style="--letter-index:1">O</span><span class="word-letter" aria-hidden="true" style="--letter-index:2">C</span><span class="word-letter" aria-hidden="true" style="--letter-index:3">I</span><span class="word-letter" aria-hidden="true" style="--letter-index:4">A</span><span class="word-letter" aria-hidden="true" style="--letter-index:5">L</span></h2>
 <p class="copy sentence reveal line-g">If you're still <span class="sparkle-word">interested</span> and<br>maybe a little <span class="sparkle-word">intrigued<span class="ellipsis">...</span></span></p>
 <p class="copy sentence reveal line-h"><a class="continue" href="norms.html">continue here →</a></p>
 </article>
